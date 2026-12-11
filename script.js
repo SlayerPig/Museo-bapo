@@ -92,6 +92,12 @@ const OBRAS = [
   }
 ];
 
+const NOTA_LIBRO_FINAL = {
+  titulo: "Para ti",
+  texto: "eeee",
+  tipo: "texto"
+};
+
 const PUNTOS_CAMINO = [
   { pos: [0, 0.06, 3.6], sala: "🌱 La Pradera Principal" },
   { pos: [0, 0.06, -4.5], sala: "🌱 La Pradera Principal" },
@@ -275,6 +281,8 @@ scene.add(techoCristal);
 // ==========================================
 // 4. PERSONAJES, MESA DE UVAS Y SUSHI, MACETAS Y PELUCHES
 // ==========================================
+const objetosInteractivos = [];
+
 function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
   const m = new THREE.Mesh(
     new THREE.BoxGeometry(w, h, d),
@@ -288,8 +296,6 @@ function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
 
 function crearMesaUvasYSushi(x, z, rotY = 0) {
   const mesaGrupo = new THREE.Group();
-
-  // Patas y tablero de la mesa
   const altoMesa = 0.85;
   const wMesa = 1.8;
   const dMesa = 1.0;
@@ -306,7 +312,6 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
 
   const ySuperficie = altoMesa + 0.05;
 
-  // --- PLATO CON UVAS (izquierda de la mesa) ---
   const platoUvas = new THREE.Mesh(
     new THREE.CylinderGeometry(0.32, 0.24, 0.05, 16),
     new THREE.MeshBasicMaterial({ color: "#ffffff" })
@@ -333,7 +338,6 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
     mesaGrupo.add(uva);
   });
 
-  // --- PLATO CON SUSHI (derecha de la mesa) ---
   const platoSushi = new THREE.Mesh(
     new THREE.CylinderGeometry(0.32, 0.24, 0.05, 16),
     new THREE.MeshBasicMaterial({ color: "#f8f9fa" })
@@ -342,7 +346,6 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
   agregarBordeNegro(platoSushi);
   mesaGrupo.add(platoSushi);
 
-  // Piezas de maki/rollito de sushi (arroz blanco, alga oscura y centro salmón)
   const piezasSushi = [
     [0.33, -0.08],
     [0.45, -0.10],
@@ -382,6 +385,38 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
   scene.add(mesaGrupo);
   registrarObstaculo(x, z, wMesa, dMesa);
   return mesaGrupo;
+}
+
+// Podio con cuaderno/libro abierto interactivo en el último cuarto
+function crearPodioConLibro(x, z, datosNota) {
+  const grupo = new THREE.Group();
+
+  const base = crearCajaBorde(0.95, 0.14, 0.95, "#7b2cbf", 0, 0.07, 0);
+  const columna = crearCajaBorde(0.66, 0.92, 0.66, "#ffbe0b", 0, 0.6, 0);
+  const atril = crearCajaBorde(0.84, 0.08, 0.78, "#ff006e", 0, 1.08, 0, 0.22, 0, 0);
+  grupo.add(base, columna, atril);
+
+  const libroGrupo = new THREE.Group();
+  libroGrupo.position.set(0, 1.14, 0.02);
+  libroGrupo.rotation.x = 0.22;
+
+  const tapa = crearCajaBorde(0.68, 0.03, 0.48, "#3a86ff", 0, 0.015, 0);
+  const hojaIzq = crearCajaBorde(0.31, 0.025, 0.44, "#fffdf7", -0.16, 0.035, 0, 0, 0, -0.05);
+  const hojaDer = crearCajaBorde(0.31, 0.025, 0.44, "#fffdf7",  0.16, 0.035, 0, 0, 0,  0.05);
+  const lomo = crearCajaBorde(0.04, 0.04, 0.45, "#1d2d44", 0, 0.035, 0);
+
+  libroGrupo.add(tapa, hojaIzq, hojaDer, lomo);
+  grupo.add(libroGrupo);
+
+  [tapa, hojaIzq, hojaDer, lomo, atril, columna].forEach((parte) => {
+    parte.userData = { tipoInteractivo: "obra", obra: datosNota };
+    objetosInteractivos.push(parte);
+  });
+
+  grupo.position.set(x, 0, z);
+  scene.add(grupo);
+  registrarObstaculo(x, z, 0.9, 0.9);
+  return grupo;
 }
 
 function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
@@ -622,8 +657,8 @@ const guardias = [
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
 
-// Mesa con uvas y sushi en la sala de inicio
 crearMesaUvasYSushi(0, 1.6, 0);
+crearPodioConLibro(0, -34.6, NOTA_LIBRO_FINAL);
 
 crearMaceta(-6.9,  4.9, "#ff006e", "#39ff14");
 crearMaceta( 6.9,  4.9, "#ffbe0b", "#00f5d4");
@@ -793,7 +828,6 @@ function actualizarSonidoTren(camPos) {
 // ==========================================
 // 7. PUERTAS DOBLES SIN PERILLAS, CUADROS Y CAMINOS
 // ==========================================
-const objetosInteractivos = [];
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
