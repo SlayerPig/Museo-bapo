@@ -282,6 +282,7 @@ scene.add(techoCristal);
 // 4. PERSONAJES, MESA DE UVAS Y SUSHI, MACETAS Y PELUCHES
 // ==========================================
 const objetosInteractivos = [];
+let posicionPodioLibro = new THREE.Vector3(0, 0, -34.6);
 
 function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
   const m = new THREE.Mesh(
@@ -387,9 +388,10 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
   return mesaGrupo;
 }
 
-// Podio con cuaderno/libro abierto interactivo en el último cuarto
+// Podio + libro combinados con una única hitbox amplia y sólida
 function crearPodioConLibro(x, z, datosNota) {
   const grupo = new THREE.Group();
+  posicionPodioLibro = new THREE.Vector3(x, 0, z);
 
   const base = crearCajaBorde(0.95, 0.14, 0.95, "#7b2cbf", 0, 0.07, 0);
   const columna = crearCajaBorde(0.66, 0.92, 0.66, "#ffbe0b", 0, 0.6, 0);
@@ -408,14 +410,19 @@ function crearPodioConLibro(x, z, datosNota) {
   libroGrupo.add(tapa, hojaIzq, hojaDer, lomo);
   grupo.add(libroGrupo);
 
-  [tapa, hojaIzq, hojaDer, lomo, atril, columna].forEach((parte) => {
-    parte.userData = { tipoInteractivo: "obra", obra: datosNota };
-    objetosInteractivos.push(parte);
-  });
+  // Hitbox combinada que cubre todo el podio y el libro abierto
+  const hitboxCombinada = new THREE.Mesh(
+    new THREE.BoxGeometry(1.15, 1.45, 1.15),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  hitboxCombinada.position.set(0, 0.725, 0);
+  hitboxCombinada.userData = { tipoInteractivo: "obra", obra: datosNota };
+  grupo.add(hitboxCombinada);
+  objetosInteractivos.push(hitboxCombinada);
 
   grupo.position.set(x, 0, z);
   scene.add(grupo);
-  registrarObstaculo(x, z, 0.9, 0.9);
+  registrarObstaculo(x, z, 0.95, 0.95);
   return grupo;
 }
 
@@ -996,7 +1003,12 @@ btnMusica.addEventListener("click", (e) => {
   }
 });
 
+let ultimoMouseX = window.innerWidth / 2;
+let ultimoMouseY = window.innerHeight / 2;
+
 window.addEventListener("mousemove", (e) => {
+  ultimoMouseX = e.clientX;
+  ultimoMouseY = e.clientY;
   if (!enJuegoActivo()) return;
 
   if (document.pointerLockElement === renderer.domElement) {
@@ -1011,7 +1023,7 @@ window.addEventListener("mousemove", (e) => {
 });
 
 const raycaster = new THREE.Raycaster();
-const centroPantalla = new THREE.Vector2(0, 0);
+const puntoRayo = new THREE.Vector2(0, 0);
 
 function alternarPuertasCercanas() {
   if (puertas.length === 0) return;
@@ -1037,22 +1049,27 @@ function alternarPuertasCercanas() {
   }
 }
 
-renderer.domElement.addEventListener("click", () => {
-  if (!enJuegoActivo()) return;
-
-  if (document.pointerLockElement !== renderer.domElement) {
-    solicitarBloqueoCursor();
+function ejecutarInteraccionPorRayo(clientX, clientY) {
+  if (document.pointerLockElement === renderer.domElement) {
+    puntoRayo.set(0, 0);
+  } else {
+    puntoRayo.set(
+      (clientX / window.innerWidth) * 2 - 1,
+      -(clientY / window.innerHeight) * 2 + 1
+    );
   }
 
-  raycaster.setFromCamera(centroPantalla, camera);
-  const hits = raycaster.intersectObjects(objetosInteractivos);
+  raycaster.setFromCamera(puntoRayo, camera);
+  const hits = raycaster.intersectObjects(objetosInteractivos, false);
   if (hits.length > 0) {
     const data = hits[0].object.userData;
     if (data.tipoInteractivo === "camino") {
       destinoCamara = new THREE.Vector3(data.destino[0], 1.8, data.destino[2]);
       labelSala.textContent = data.sala;
+      return true;
     } else if (data.tipoInteractivo === "obra") {
       abrirModal(data.obra);
+      return true;
     } else if (data.tipoInteractivo === "puerta" && data.puerta) {
       const nuevoEstado = !data.puerta.abierta;
       puertas.forEach((p) => {
@@ -1060,7 +1077,19 @@ renderer.domElement.addEventListener("click", () => {
           p.abierta = nuevoEstado;
         }
       });
+      return true;
     }
+  }
+  return false;
+}
+
+renderer.domElement.addEventListener("pointerdown", (e) => {
+  if (!enJuegoActivo()) return;
+  if (e.button !== 0) return;
+
+  const interactuo = ejecutarInteraccionPorRayo(e.clientX, e.clientY);
+  if (!interactuo && document.pointerLockElement !== renderer.domElement) {
+    solicitarBloqueoCursor();
   }
 });
 
@@ -1068,8 +1097,18 @@ const teclas = {};
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   teclas[k] = true;
-  if (k === "e" && enJuegoActivo()) {
-    alternarPuertasCercanas();
+  if (enJuegoActivo() && (k === "e" || k === "enter")) {
+    const distLibro = Math.hypot(
+      camera.position.x - posicionPodioLibro.x,
+      camera.position.z - posicionPodioLibro.z
+    );
+    if (distLibro < 4.5) {
+      abrirModal(NOTA_LIBRO_FINAL);
+      return;
+    }
+    if (k === "e") {
+      alternarPuertasCercanas();
+    }
   }
 });
 window.addEventListener("keyup", (e) => {
