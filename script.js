@@ -337,74 +337,90 @@ for (let i = 0; i < 28; i++) {
 }
 
 // ==========================================
-// 5. PUERTAS DOBLES REALES, CUADROS Y CAMINOS
+// 5. PUERTAS DOBLES CON PERILLAS EN EL BORDE CORRECTO
 // ==========================================
 const objetosInteractivos = [];
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
 /**
- * Crea una hoja de puerta con bisagra real y manijas pegadas en ambos lados.
- * lado: -1 para puerta izquierda (bisagra en x = -2.45, hoja hacia +X),
- *       +1 para puerta derecha (bisagra en x = +2.45, hoja hacia -X).
+ * Crea una perilla compuesta (placa base + manija) en el borde libre de la hoja
+ * (donde se encuentran las dos hojas al cerrar) por ambos lados.
+ */
+function crearPerillaBordeCentral(xLocal, yLocal, zCara, ladoCara, puertaRef) {
+  const grupoPerilla = new THREE.Group();
+  grupoPerilla.position.set(xLocal, yLocal, zCara);
+
+  const placa = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.36, 0.04),
+    new THREE.MeshBasicMaterial({ color: "#111111" })
+  );
+  placa.position.z = ladoCara * 0.02;
+  agregarBordeNegro(placa);
+  grupoPerilla.add(placa);
+
+  const manija = new THREE.Mesh(
+    new THREE.BoxGeometry(0.1, 0.1, 0.15),
+    new THREE.MeshBasicMaterial({ color: "#ffee00" })
+  );
+  manija.position.z = ladoCara * 0.09;
+  agregarBordeNegro(manija);
+  grupoPerilla.add(manija);
+
+  placa.userData = { tipoInteractivo: "puerta", puerta: puertaRef };
+  manija.userData = { tipoInteractivo: "puerta", puerta: puertaRef };
+  objetosInteractivos.push(placa, manija);
+
+  return grupoPerilla;
+}
+
+/**
+ * lado: -1 hoja izquierda (bisagra en xBisagra < 0, hoja hacia +X; borde central en +ancho/2 local)
+ *       +1 hoja derecha   (bisagra en xBisagra > 0, hoja hacia -X; borde central en -ancho/2 local)
  */
 function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
   const pivote = new THREE.Group();
   pivote.position.set(xBisagra, y, z);
 
+  const grosorHoja = 0.22;
   const hoja = new THREE.Mesh(
-    new THREE.BoxGeometry(ancho, alto, 0.22),
+    new THREE.BoxGeometry(ancho, alto, grosorHoja),
     new THREE.MeshBasicMaterial({ color: colorHoja })
   );
-  // Si el lado es -1 (bisagra izquierda), la hoja va hacia +ancho/2.
-  // Si el lado es +1 (bisagra derecha), la hoja va hacia -ancho/2 para cerrar al centro.
   hoja.position.set(-lado * (ancho / 2), alto / 2, 0);
   agregarBordeNegro(hoja);
-
-  // Perillas pegadas en ambas caras de la hoja, cerca del borde libre
-  const xManijaLocal = lado * (ancho / 2 - 0.32);
-  [-0.17, 0.17].forEach((zManijaLocal) => {
-    const manija = new THREE.Mesh(
-      new THREE.BoxGeometry(0.14, 0.24, 0.14),
-      new THREE.MeshBasicMaterial({ color: "#ffee00" })
-    );
-    manija.position.set(xManijaLocal, -0.15, zManijaLocal);
-    agregarBordeNegro(manija);
-    hoja.add(manija);
-    manija.userData = { tipoInteractivo: "puerta", puerta: null };
-    objetosInteractivos.push(manija);
-  });
-
-  pivote.add(hoja);
-  scene.add(pivote);
 
   const estadoPuerta = {
     pivote,
     z,
     abierta: false,
     anguloCerrado: 0,
-    // Abren hacia adentro del pasillo/cuarto sin meterse en los muros laterales
-    anguloAbierto: lado * (Math.PI * 0.48)
+    // Giran hacia el lado contrario de su lado X para abrir hacia adentro del pasillo
+    anguloAbierto: -lado * (Math.PI * 0.45)
   };
 
-  hoja.userData = { tipoInteractivo: "puerta", puerta: estadoPuerta };
-  hoja.children.forEach((child) => {
-    if (child.userData && child.userData.tipoInteractivo === "puerta") {
-      child.userData.puerta = estadoPuerta;
-    }
-  });
+  // Perilla pegada al borde central (donde se juntan las dos hojas), no al lado de la bisagra
+  const xBordeCentralLocal = lado * (ancho / 2 - 0.22);
+  const yPerillaLocal = -0.15;
 
+  hoja.add(crearPerillaBordeCentral(xBordeCentralLocal, yPerillaLocal, grosorHoja / 2, 1, estadoPuerta));
+  hoja.add(crearPerillaBordeCentral(xBordeCentralLocal, yPerillaLocal, -grosorHoja / 2, -1, estadoPuerta));
+
+  pivote.add(hoja);
+  scene.add(pivote);
+
+  hoja.userData = { tipoInteractivo: "puerta", puerta: estadoPuerta };
   objetosInteractivos.push(hoja);
   puertas.push(estadoPuerta);
 
   return estadoPuerta;
 }
 
-// Puertas dobles en Umbral 1 (z = -9.8, hueco x: -2.45..2.45)
+// Puertas dobles en Umbral 1 (z = -9.8)
 crearHojaPuerta(2.42, 3.8, -2.45, 0, -9.8, -1, "#ff5400");
 crearHojaPuerta(2.42, 3.8,  2.45, 0, -9.8,  1, "#ff5400");
 
-// Puertas dobles en Umbral 2 (z = -25.0, hueco x: -2.2..2.2)
+// Puertas dobles en Umbral 2 (z = -25.0)
 crearHojaPuerta(2.18, 4.0, -2.20, 0, -25.0, -1, "#ff006e");
 crearHojaPuerta(2.18, 4.0,  2.20, 0, -25.0,  1, "#00bbf9");
 
@@ -482,7 +498,6 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalMedia = document.getElementById("modal-media");
 const modalTexto = document.getElementById("modal-texto");
 
-// Alterna el par de puertas más cercano a la cámara
 function alternarPuertasCercanas() {
   if (puertas.length === 0) return;
 
@@ -611,7 +626,6 @@ const RADIO_JUGADOR = 0.55;
 function resolverColisiones(pos) {
   const bloquesActivos = [...obstaculosSolidos];
 
-  // Bloqueo de Umbral 1 (z = -9.8) solo si las puertas de z = -9.8 están cerradas
   const umbral1Abierto = puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
   if (!umbral1Abierto) {
     bloquesActivos.push({
@@ -622,7 +636,6 @@ function resolverColisiones(pos) {
     });
   }
 
-  // Bloqueo de Umbral 2 (z = -25.0) solo si las puertas de z = -25.0 están cerradas
   const umbral2Abierto = puertas.some(p => Math.abs(p.z - (-25.0)) < 0.5 && p.abierta);
   if (!umbral2Abierto) {
     bloquesActivos.push({
