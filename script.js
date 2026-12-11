@@ -3,7 +3,6 @@ import * as THREE from 'three';
 // ==========================================
 // 1. CONFIGURACIÓN DE TUS OBRAS Y RECUERDOS
 // ==========================================
-// Cada cuadro va pegado exactamente a la cara de su pared para no flotar.
 const OBRAS = [
   // --- SALA 1: LA PRADERA PRINCIPAL (x: -8..8, z: -10..6) ---
   {
@@ -71,7 +70,7 @@ const PUNTOS_CAMINO = [
   { pos: [0, 0.06, -4.5], sala: "🌱 La Pradera Principal" },
   { pos: [0, 0.06, -10.5], sala: "🚪 Pasillo Colorido" },
   { pos: [0, 0.06, -18], sala: "🎬 Salón de Recuerdos" },
-  { pos: [0, 0.06, -27], sala: "🌈 Camino al Rincón" },
+  { pos: [0, 0.06, -26.8], sala: "🌈 Camino al Rincón" },
   { pos: [0, 0.06, -36], sala: "💖 El Rincón Felis jeje" }
 ];
 
@@ -135,7 +134,6 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(renderer.domElement);
 
-// Lista de obstáculos sólidos (AABB en XZ) para evitar atravesar paredes, puertas o muñecos
 const obstaculosSolidos = [];
 
 function registrarObstaculo(x, z, ancho, prof) {
@@ -197,24 +195,24 @@ pisoPradera.position.set(0, -0.2, -2);
 agregarBordeNegro(pisoPradera);
 scene.add(pisoPradera);
 
-crearMuro(16.5, 4.5, 0.5, 0, 2.25, 6.0, "#00bbf9");       // Frontal
-crearMuro(0.5, 4.5, 16.5, -8.0, 2.25, -2.0, "#ff006e");    // Izquierda
-crearMuro(0.5, 4.5, 16.5, 8.0, 2.25, -2.0, "#8338ec");     // Derecha
-crearMuro(5.5, 4.5, 0.5, -5.25, 2.25, -9.8, "#ffbe0b");    // Trasera izq (hueco -2.5..2.5)
-crearMuro(5.5, 4.5, 0.5, 5.25, 2.25, -9.8, "#ffbe0b");     // Trasera der
+crearMuro(16.5, 4.5, 0.5, 0, 2.25, 6.0, "#00bbf9");
+crearMuro(0.5, 4.5, 16.5, -8.0, 2.25, -2.0, "#ff006e");
+crearMuro(0.5, 4.5, 16.5, 8.0, 2.25, -2.0, "#8338ec");
+crearMuro(5.5, 4.5, 0.5, -5.25, 2.25, -9.8, "#ffbe0b");
+crearMuro(5.5, 4.5, 0.5, 5.25, 2.25, -9.8, "#ffbe0b");
 
-// --- PASILLO / PUENTE 1 (z: -12.5..-8.5, x: -2.2..2.2) ---
+// --- PASILLO / PUENTE 1 ---
 const puente1 = new THREE.Mesh(
   new THREE.BoxGeometry(4.4, 0.4, 4.2),
   new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
 );
-puente1.position.set(0, -0.16, -10.5); // Ligeramente elevado para evitar parpadeo con pisos
+puente1.position.set(0, -0.16, -10.5);
 agregarBordeNegro(puente1);
 scene.add(puente1);
 crearMuro(0.4, 4.5, 4.2, -2.2, 2.25, -10.5, "#ff006e");
 crearMuro(0.4, 4.5, 4.2, 2.2, 2.25, -10.5, "#00bbf9");
 
-// --- ZONA 2: SALÓN DE RECUERDOS (x: -7..7, z: -25..-11) ---
+// --- ZONA 2: SALÓN DE RECUERDOS ---
 const texMorado = crearTexturaAjedrez("#7b2cbf", "#1a0033");
 texMorado.repeat.set(4, 4);
 const pisoSala2 = new THREE.Mesh(
@@ -225,14 +223,14 @@ pisoSala2.position.set(0, -0.2, -18);
 agregarBordeNegro(pisoSala2);
 scene.add(pisoSala2);
 
-crearMuro(0.5, 5, 14.4, -7.0, 2.5, -18, "#ff9e00");        // Izquierda
-crearMuro(0.5, 5, 14.4, 7.0, 2.5, -18, "#00f5d4");         // Derecha
-crearMuro(4.8, 5, 0.5, -4.6, 2.5, -11.2, "#ff9e00");       // Frontal izq (hueco -2.2..2.2)
-crearMuro(4.8, 5, 0.5, 4.6, 2.5, -11.2, "#00f5d4");        // Frontal der
-crearMuro(4.8, 5, 0.5, -4.6, 2.5, -24.8, "#8338ec");       // Trasera izq (hueco -2.2..2.2)
-crearMuro(4.8, 5, 0.5, 4.6, 2.5, -24.8, "#ffbe0b");        // Trasera der
+crearMuro(0.5, 5, 14.4, -7.0, 2.5, -18, "#ff9e00");
+crearMuro(0.5, 5, 14.4, 7.0, 2.5, -18, "#00f5d4");
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -11.2, "#ff9e00");
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -11.2, "#00f5d4");
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -24.8, "#8338ec");
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -24.8, "#ffbe0b");
 
-// --- PASILLO / PUENTE 2 (z: -29..-24.5, x: -2.2..2.2) ---
+// --- PASILLO / PUENTE 2 ---
 const puente2 = new THREE.Mesh(
   new THREE.BoxGeometry(4.4, 0.4, 4.4),
   new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
@@ -243,7 +241,7 @@ scene.add(puente2);
 crearMuro(0.4, 5, 4.4, -2.2, 2.5, -26.8, "#8338ec");
 crearMuro(0.4, 5, 4.4, 2.2, 2.5, -26.8, "#ffbe0b");
 
-// --- ZONA 3: EL RINCÓN FELIS JEJE (x: -7..7, z: -43..-29) ---
+// --- ZONA 3: EL RINCÓN FELIS JEJE ---
 const texFeliz = crearTexturaAjedrez("#ff70a6", "#ffbe0b");
 texFeliz.repeat.set(4, 4);
 const pisoSala3 = new THREE.Mesh(
@@ -254,11 +252,11 @@ pisoSala3.position.set(0, -0.2, -36);
 agregarBordeNegro(pisoSala3);
 scene.add(pisoSala3);
 
-crearMuro(0.5, 5, 14.4, -7.0, 2.5, -36, "#ff70a6");        // Izquierda
-crearMuro(0.5, 5, 14.4, 7.0, 2.5, -36, "#00f5d4");         // Derecha
-crearMuro(4.8, 5, 0.5, -4.6, 2.5, -29.0, "#ff70a6");       // Frontal izq (hueco -2.2..2.2)
-crearMuro(4.8, 5, 0.5, 4.6, 2.5, -29.0, "#00f5d4");        // Frontal der
-crearMuro(14.4, 5, 0.5, 0, 2.5, -43.0, "#ffbe0b");         // Pared final del rincón
+crearMuro(0.5, 5, 14.4, -7.0, 2.5, -36, "#ff70a6");
+crearMuro(0.5, 5, 14.4, 7.0, 2.5, -36, "#00f5d4");
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -29.0, "#ff70a6");
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -29.0, "#00f5d4");
+crearMuro(14.4, 5, 0.5, 0, 2.5, -43.0, "#ffbe0b");
 
 // --- TECHO DE CRISTAL SOBRE TODO EL MUSEO ---
 const techoCristal = new THREE.Mesh(
@@ -310,7 +308,6 @@ function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   grupo.rotation.y = rotY;
   scene.add(grupo);
 
-  // Colisión sólida para que no se atraviesen
   registrarObstaculo(x, z, 0.9, 0.9);
   return grupo;
 }
@@ -321,16 +318,15 @@ const guardias = [
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
 
-// Estrellas contenidas bajo el techo de cristal (y entre 1.5 y 4.6)
 const estrellas = [];
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 28; i++) {
   const estrella = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.35, 0),
+    new THREE.OctahedronGeometry(0.28, 0),
     new THREE.MeshBasicMaterial({ color: "#ffee00" })
   );
-  const baseY = 2.4 + Math.random() * 2.1;
+  const baseY = 2.6 + Math.random() * 1.8;
   estrella.position.set(
-    (Math.random() - 0.5) * 12,
+    (Math.random() - 0.5) * 11,
     baseY,
     -2 - Math.random() * 39
   );
@@ -341,31 +337,43 @@ for (let i = 0; i < 30; i++) {
 }
 
 // ==========================================
-// 5. PUERTAS CON PERILLA SOLIDARIA, CUADROS Y CAMINOS
+// 5. PUERTAS DOBLES REALES, CUADROS Y CAMINOS
 // ==========================================
 const objetosInteractivos = [];
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
-function crearPuerta(ancho, alto, xBisagra, y, z, direccionGiro) {
+/**
+ * Crea una hoja de puerta con bisagra real y manijas pegadas en ambos lados.
+ * lado: -1 para puerta izquierda (bisagra en x = -2.45, hoja hacia +X),
+ *       +1 para puerta derecha (bisagra en x = +2.45, hoja hacia -X).
+ */
+function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
   const pivote = new THREE.Group();
   pivote.position.set(xBisagra, y, z);
 
   const hoja = new THREE.Mesh(
     new THREE.BoxGeometry(ancho, alto, 0.22),
-    new THREE.MeshBasicMaterial({ color: "#ff5400" })
+    new THREE.MeshBasicMaterial({ color: colorHoja })
   );
-  hoja.position.set(ancho / 2, alto / 2, 0);
+  // Si el lado es -1 (bisagra izquierda), la hoja va hacia +ancho/2.
+  // Si el lado es +1 (bisagra derecha), la hoja va hacia -ancho/2 para cerrar al centro.
+  hoja.position.set(-lado * (ancho / 2), alto / 2, 0);
   agregarBordeNegro(hoja);
 
-  // Perilla hija directa de `hoja` a media altura para moverse siempre con ella
-  const manija = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.32, 0.36),
-    new THREE.MeshBasicMaterial({ color: "#ffee00" })
-  );
-  manija.position.set(ancho - 0.35, 0, 0);
-  agregarBordeNegro(manija);
-  hoja.add(manija);
+  // Perillas pegadas en ambas caras de la hoja, cerca del borde libre
+  const xManijaLocal = lado * (ancho / 2 - 0.32);
+  [-0.17, 0.17].forEach((zManijaLocal) => {
+    const manija = new THREE.Mesh(
+      new THREE.BoxGeometry(0.14, 0.24, 0.14),
+      new THREE.MeshBasicMaterial({ color: "#ffee00" })
+    );
+    manija.position.set(xManijaLocal, -0.15, zManijaLocal);
+    agregarBordeNegro(manija);
+    hoja.add(manija);
+    manija.userData = { tipoInteractivo: "puerta", puerta: null };
+    objetosInteractivos.push(manija);
+  });
 
   pivote.add(hoja);
   scene.add(pivote);
@@ -375,19 +383,30 @@ function crearPuerta(ancho, alto, xBisagra, y, z, direccionGiro) {
     z,
     abierta: false,
     anguloCerrado: 0,
-    anguloAbierto: direccionGiro * (Math.PI * 0.55)
+    // Abren hacia adentro del pasillo/cuarto sin meterse en los muros laterales
+    anguloAbierto: lado * (Math.PI * 0.48)
   };
 
   hoja.userData = { tipoInteractivo: "puerta", puerta: estadoPuerta };
-  manija.userData = { tipoInteractivo: "puerta", puerta: estadoPuerta };
-  objetosInteractivos.push(hoja, manija);
+  hoja.children.forEach((child) => {
+    if (child.userData && child.userData.tipoInteractivo === "puerta") {
+      child.userData.puerta = estadoPuerta;
+    }
+  });
+
+  objetosInteractivos.push(hoja);
   puertas.push(estadoPuerta);
 
   return estadoPuerta;
 }
 
-crearPuerta(2.45, 3.8, -2.48, 0, -9.8, -1);
-crearPuerta(2.45, 3.8, 2.48, 0, -9.8, 1);
+// Puertas dobles en Umbral 1 (z = -9.8, hueco x: -2.45..2.45)
+crearHojaPuerta(2.42, 3.8, -2.45, 0, -9.8, -1, "#ff5400");
+crearHojaPuerta(2.42, 3.8,  2.45, 0, -9.8,  1, "#ff5400");
+
+// Puertas dobles en Umbral 2 (z = -25.0, hueco x: -2.2..2.2)
+crearHojaPuerta(2.18, 4.0, -2.20, 0, -25.0, -1, "#ff006e");
+crearHojaPuerta(2.18, 4.0,  2.20, 0, -25.0,  1, "#00bbf9");
 
 OBRAS.forEach((obra) => {
   const grupoCuadro = new THREE.Group();
@@ -463,13 +482,29 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalMedia = document.getElementById("modal-media");
 const modalTexto = document.getElementById("modal-texto");
 
+// Alterna el par de puertas más cercano a la cámara
 function alternarPuertasCercanas() {
-  puertas.forEach((p) => {
-    const dist = camera.position.distanceTo(p.pivote.position);
-    if (dist < 11) {
-      p.abierta = !p.abierta;
+  if (puertas.length === 0) return;
+
+  let puertaMasCercana = puertas[0];
+  let menorDist = camera.position.distanceTo(puertas[0].pivote.position);
+
+  for (const p of puertas) {
+    const d = camera.position.distanceTo(p.pivote.position);
+    if (d < menorDist) {
+      menorDist = d;
+      puertaMasCercana = p;
     }
-  });
+  }
+
+  if (menorDist < 14) {
+    const nuevoEstado = !puertaMasCercana.abierta;
+    puertas.forEach((p) => {
+      if (Math.abs(p.z - puertaMasCercana.z) < 0.5) {
+        p.abierta = nuevoEstado;
+      }
+    });
+  }
 }
 
 window.addEventListener("pointerdown", (e) => {
@@ -513,8 +548,13 @@ window.addEventListener("pointerup", (e) => {
       labelSala.textContent = data.sala;
     } else if (data.tipoInteractivo === "obra") {
       abrirModal(data.obra);
-    } else if (data.tipoInteractivo === "puerta") {
-      data.puerta.abierta = !data.puerta.abierta;
+    } else if (data.tipoInteractivo === "puerta" && data.puerta) {
+      const nuevoEstado = !data.puerta.abierta;
+      puertas.forEach((p) => {
+        if (Math.abs(p.z - data.puerta.z) < 0.5) {
+          p.abierta = nuevoEstado;
+        }
+      });
     }
   }
 });
@@ -571,14 +611,25 @@ const RADIO_JUGADOR = 0.55;
 function resolverColisiones(pos) {
   const bloquesActivos = [...obstaculosSolidos];
 
-  // Si las puertas están cerradas, bloquean el hueco de z = -9.8 (x entre -2.5 y 2.5)
-  const algunaPuertaAbierta = puertas.some(p => p.abierta);
-  if (!algunaPuertaAbierta) {
+  // Bloqueo de Umbral 1 (z = -9.8) solo si las puertas de z = -9.8 están cerradas
+  const umbral1Abierto = puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
+  if (!umbral1Abierto) {
     bloquesActivos.push({
-      minX: -2.5,
-      maxX: 2.5,
+      minX: -2.45,
+      maxX: 2.45,
       minZ: -10.05,
       maxZ: -9.55
+    });
+  }
+
+  // Bloqueo de Umbral 2 (z = -25.0) solo si las puertas de z = -25.0 están cerradas
+  const umbral2Abierto = puertas.some(p => Math.abs(p.z - (-25.0)) < 0.5 && p.abierta);
+  if (!umbral2Abierto) {
+    bloquesActivos.push({
+      minX: -2.2,
+      maxX: 2.2,
+      minZ: -25.25,
+      maxZ: -24.75
     });
   }
 
@@ -631,12 +682,12 @@ function animar() {
 
   puertas.forEach((p) => {
     const objetivo = p.abierta ? p.anguloAbierto : p.anguloCerrado;
-    p.pivote.rotation.y += (objetivo - p.pivote.rotation.y) * 0.1;
+    p.pivote.rotation.y += (objetivo - p.pivote.rotation.y) * 0.12;
   });
 
   estrellas.forEach((e, i) => {
     e.rotation.y = t + i;
-    e.position.y = e.userData.baseY + Math.sin(t * 2 + i) * 0.25;
+    e.position.y = e.userData.baseY + Math.sin(t * 2 + i) * 0.2;
   });
 
   guardias.forEach((g, i) => {
