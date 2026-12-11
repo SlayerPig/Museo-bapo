@@ -3,6 +3,7 @@ import * as THREE from 'three';
 // ==========================================
 // 1. CONFIGURACIÓN DE TUS OBRAS Y RECUERDOS
 // ==========================================
+// Cada cuadro va pegado exactamente a la cara de su pared para no flotar.
 const OBRAS = [
   // --- SALA 1: LA PRADERA PRINCIPAL (x: -8..8, z: -10..6) ---
   {
@@ -11,8 +12,8 @@ const OBRAS = [
     tipo: "imagen",
     archivo: "assets/fotos/foto1.jpg",
     colorRespaldo: "#ff006e",
-    pos: [-4.5, 2.2, -3],
-    rotY: Math.PI / 4
+    pos: [-7.65, 2.2, -2],
+    rotY: Math.PI / 2
   },
   {
     titulo: "Momento Favorito #2",
@@ -20,27 +21,27 @@ const OBRAS = [
     tipo: "imagen",
     archivo: "assets/fotos/foto2.jpg",
     colorRespaldo: "#ffbe0b",
-    pos: [4.5, 2.2, -3],
-    rotY: -Math.PI / 4
+    pos: [7.65, 2.2, -2],
+    rotY: -Math.PI / 2
   },
   {
-    titulo: "Cuadro Central",
-    texto: "Una dedicatoria especial en medio de la pradera verde neón.",
+    titulo: "Cuadro Trasero Izquierdo",
+    texto: "Una dedicatoria especial junto a la salida de la pradera.",
     tipo: "imagen",
     archivo: "assets/fotos/foto3.jpg",
     colorRespaldo: "#00f5d4",
-    pos: [0, 2.4, -6.5],
+    pos: [-5.25, 2.2, -9.45],
     rotY: 0
   },
 
-  // --- SALA 2: SALÓN DE RECUERDOS (z alrededor de -18) ---
+  // --- SALA 2: SALÓN DE RECUERDOS (x: -7..7, z: -25..-11) ---
   {
     titulo: "Video Especial #1",
     texto: "Este cuadro reproduce un video directo en la pared y también puedes verlo en grande aquí.",
     tipo: "video",
     archivo: "assets/videos/video1.mp4",
     colorRespaldo: "#8338ec",
-    pos: [-5.5, 2.3, -18],
+    pos: [-6.45, 2.3, -18],
     rotY: Math.PI / 2
   },
   {
@@ -49,29 +50,29 @@ const OBRAS = [
     tipo: "imagen",
     archivo: "assets/fotos/foto4.jpg",
     colorRespaldo: "#fb5607",
-    pos: [5.5, 2.3, -18],
+    pos: [6.45, 2.3, -18],
     rotY: -Math.PI / 2
   },
 
-  // --- SALA 3: EL RINCÓN FELIS JEJE (z alrededor de -36) ---
+  // --- SALA 3: EL RINCÓN FELIS JEJE (x: -7..7, z: -43..-29) ---
   {
     titulo: "El Rincón Felis jeje",
     texto: "Llegaste al final del recorrido. Gracias por pagar el besito de entrada ❤️",
     tipo: "imagen",
     archivo: "assets/fotos/foto5.jpg",
     colorRespaldo: "#ff70a6",
-    pos: [0, 2.4, -41],
+    pos: [0, 2.3, -42.65],
     rotY: 0
   }
 ];
 
 const PUNTOS_CAMINO = [
-  { pos: [0, 0.05, 2], sala: "🌱 La Pradera Principal" },
-  { pos: [0, 0.05, -4], sala: "🌱 La Pradera Principal" },
-  { pos: [0, 0.05, -11.5], sala: "🚪 Pasillo Colorido" },
-  { pos: [0, 0.05, -18], sala: "🎬 Salón de Recuerdos" },
-  { pos: [0, 0.05, -27], sala: "🌈 Camino al Rincón" },
-  { pos: [0, 0.05, -36], sala: "💖 El Rincón Felis jeje" }
+  { pos: [0, 0.06, 2], sala: "🌱 La Pradera Principal" },
+  { pos: [0, 0.06, -4.5], sala: "🌱 La Pradera Principal" },
+  { pos: [0, 0.06, -10.5], sala: "🚪 Pasillo Colorido" },
+  { pos: [0, 0.06, -18], sala: "🎬 Salón de Recuerdos" },
+  { pos: [0, 0.06, -27], sala: "🌈 Camino al Rincón" },
+  { pos: [0, 0.06, -36], sala: "💖 El Rincón Felis jeje" }
 ];
 
 // ==========================================
@@ -120,13 +121,13 @@ btnMusica.addEventListener("click", () => {
 });
 
 // ==========================================
-// 3. ESCENA 3D ESTILO SNAILCORE / MS PAINT
+// 3. ESCENA 3D, PAREDES COMPLETAS Y TECHO DE CRISTAL
 // ==========================================
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#1ea8ff");
-scene.fog = new THREE.Fog("#1ea8ff", 28, 70);
+scene.fog = new THREE.Fog("#1ea8ff", 32, 80);
 
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 120);
 camera.position.set(0, 1.8, 3.5);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -134,10 +135,34 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(renderer.domElement);
 
+// Lista de obstáculos sólidos (AABB en XZ) para evitar atravesar paredes, puertas o muñecos
+const obstaculosSolidos = [];
+
+function registrarObstaculo(x, z, ancho, prof) {
+  obstaculosSolidos.push({
+    minX: x - ancho / 2,
+    maxX: x + ancho / 2,
+    minZ: z - prof / 2,
+    maxZ: z + prof / 2
+  });
+}
+
 function agregarBordeNegro(mesh) {
   const edges = new THREE.EdgesGeometry(mesh.geometry);
   const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x000000 }));
   mesh.add(line);
+}
+
+function crearMuro(w, h, d, x, y, z, color, solido = true) {
+  const muro = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshBasicMaterial({ color })
+  );
+  muro.position.set(x, y, z);
+  agregarBordeNegro(muro);
+  scene.add(muro);
+  if (solido) registrarObstaculo(x, z, w, d);
+  return muro;
 }
 
 function crearTexturaAjedrez(color1, color2) {
@@ -163,7 +188,7 @@ function crearTexturaAjedrez(color1, color2) {
   return tex;
 }
 
-// ZONA 1: La Pradera Principal (x: -8..8, z: -10..6)
+// --- ZONA 1: LA PRADERA PRINCIPAL (x: -8..8, z: -10..6) ---
 const pisoPradera = new THREE.Mesh(
   new THREE.BoxGeometry(16, 0.4, 16),
   new THREE.MeshBasicMaterial({ color: "#39ff14" })
@@ -172,26 +197,24 @@ pisoPradera.position.set(0, -0.2, -2);
 agregarBordeNegro(pisoPradera);
 scene.add(pisoPradera);
 
-// Paredes perimetrales que rodean toda La Pradera Principal
-const configMurosPradera = [
-  { w: 16.4, h: 4.5, d: 0.5, x: 0, y: 2.25, z: 6.0, color: "#00bbf9" },     // Frontal (sur)
-  { w: 0.5, h: 4.5, d: 16.5, x: -8.0, y: 2.25, z: -2.0, color: "#ff006e" },   // Izquierda (oeste)
-  { w: 0.5, h: 4.5, d: 16.5, x: 8.0, y: 2.25, z: -2.0, color: "#8338ec" },    // Derecha (este)
-  { w: 5.5, h: 4.5, d: 0.5, x: -5.25, y: 2.25, z: -9.8, color: "#ffbe0b" },  // Trasera izq (hueco central -2.5..2.5)
-  { w: 5.5, h: 4.5, d: 0.5, x: 5.25, y: 2.25, z: -9.8, color: "#ffbe0b" }    // Trasera der
-];
+crearMuro(16.5, 4.5, 0.5, 0, 2.25, 6.0, "#00bbf9");       // Frontal
+crearMuro(0.5, 4.5, 16.5, -8.0, 2.25, -2.0, "#ff006e");    // Izquierda
+crearMuro(0.5, 4.5, 16.5, 8.0, 2.25, -2.0, "#8338ec");     // Derecha
+crearMuro(5.5, 4.5, 0.5, -5.25, 2.25, -9.8, "#ffbe0b");    // Trasera izq (hueco -2.5..2.5)
+crearMuro(5.5, 4.5, 0.5, 5.25, 2.25, -9.8, "#ffbe0b");     // Trasera der
 
-configMurosPradera.forEach((m) => {
-  const muro = new THREE.Mesh(
-    new THREE.BoxGeometry(m.w, m.h, m.d),
-    new THREE.MeshBasicMaterial({ color: m.color })
-  );
-  muro.position.set(m.x, m.y, m.z);
-  agregarBordeNegro(muro);
-  scene.add(muro);
-});
+// --- PASILLO / PUENTE 1 (z: -12.5..-8.5, x: -2.2..2.2) ---
+const puente1 = new THREE.Mesh(
+  new THREE.BoxGeometry(4.4, 0.4, 4.2),
+  new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
+);
+puente1.position.set(0, -0.16, -10.5); // Ligeramente elevado para evitar parpadeo con pisos
+agregarBordeNegro(puente1);
+scene.add(puente1);
+crearMuro(0.4, 4.5, 4.2, -2.2, 2.25, -10.5, "#ff006e");
+crearMuro(0.4, 4.5, 4.2, 2.2, 2.25, -10.5, "#00bbf9");
 
-// ZONA 2: Salón de Recuerdos
+// --- ZONA 2: SALÓN DE RECUERDOS (x: -7..7, z: -25..-11) ---
 const texMorado = crearTexturaAjedrez("#7b2cbf", "#1a0033");
 texMorado.repeat.set(4, 4);
 const pisoSala2 = new THREE.Mesh(
@@ -202,23 +225,25 @@ pisoSala2.position.set(0, -0.2, -18);
 agregarBordeNegro(pisoSala2);
 scene.add(pisoSala2);
 
-const paredIzq = new THREE.Mesh(
-  new THREE.BoxGeometry(0.4, 5, 14),
-  new THREE.MeshBasicMaterial({ color: "#ff9e00" })
-);
-paredIzq.position.set(-6.8, 2.5, -18);
-agregarBordeNegro(paredIzq);
-scene.add(paredIzq);
+crearMuro(0.5, 5, 14.4, -7.0, 2.5, -18, "#ff9e00");        // Izquierda
+crearMuro(0.5, 5, 14.4, 7.0, 2.5, -18, "#00f5d4");         // Derecha
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -11.2, "#ff9e00");       // Frontal izq (hueco -2.2..2.2)
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -11.2, "#00f5d4");        // Frontal der
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -24.8, "#8338ec");       // Trasera izq (hueco -2.2..2.2)
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -24.8, "#ffbe0b");        // Trasera der
 
-const paredDer = new THREE.Mesh(
-  new THREE.BoxGeometry(0.4, 5, 14),
-  new THREE.MeshBasicMaterial({ color: "#00f5d4" })
+// --- PASILLO / PUENTE 2 (z: -29..-24.5, x: -2.2..2.2) ---
+const puente2 = new THREE.Mesh(
+  new THREE.BoxGeometry(4.4, 0.4, 4.4),
+  new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
 );
-paredDer.position.set(6.8, 2.5, -18);
-agregarBordeNegro(paredDer);
-scene.add(paredDer);
+puente2.position.set(0, -0.16, -26.8);
+agregarBordeNegro(puente2);
+scene.add(puente2);
+crearMuro(0.4, 5, 4.4, -2.2, 2.5, -26.8, "#8338ec");
+crearMuro(0.4, 5, 4.4, 2.2, 2.5, -26.8, "#ffbe0b");
 
-// ZONA 3: El Rincón Felis jeje
+// --- ZONA 3: EL RINCÓN FELIS JEJE (x: -7..7, z: -43..-29) ---
 const texFeliz = crearTexturaAjedrez("#ff70a6", "#ffbe0b");
 texFeliz.repeat.set(4, 4);
 const pisoSala3 = new THREE.Mesh(
@@ -229,19 +254,27 @@ pisoSala3.position.set(0, -0.2, -36);
 agregarBordeNegro(pisoSala3);
 scene.add(pisoSala3);
 
-// Puentes conectores entre salas
-[-10.5, -27].forEach(zPos => {
-  const puente = new THREE.Mesh(
-    new THREE.BoxGeometry(4, 0.4, 5),
-    new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
-  );
-  puente.position.set(0, -0.2, zPos);
-  agregarBordeNegro(puente);
-  scene.add(puente);
-});
+crearMuro(0.5, 5, 14.4, -7.0, 2.5, -36, "#ff70a6");        // Izquierda
+crearMuro(0.5, 5, 14.4, 7.0, 2.5, -36, "#00f5d4");         // Derecha
+crearMuro(4.8, 5, 0.5, -4.6, 2.5, -29.0, "#ff70a6");       // Frontal izq (hueco -2.2..2.2)
+crearMuro(4.8, 5, 0.5, 4.6, 2.5, -29.0, "#00f5d4");        // Frontal der
+crearMuro(14.4, 5, 0.5, 0, 2.5, -43.0, "#ffbe0b");         // Pared final del rincón
+
+// --- TECHO DE CRISTAL SOBRE TODO EL MUSEO ---
+const techoCristal = new THREE.Mesh(
+  new THREE.BoxGeometry(16.6, 0.15, 49.4),
+  new THREE.MeshBasicMaterial({
+    color: "#b8f2ff",
+    transparent: true,
+    opacity: 0.22
+  })
+);
+techoCristal.position.set(0, 5.2, -18.5);
+agregarBordeNegro(techoCristal);
+scene.add(techoCristal);
 
 // ==========================================
-// 4. PERSONAJES TIPO SNAILCORE Y ESTRELLAS
+// 4. PERSONAJES TIPO SNAILCORE (SÓLIDOS) Y ESTRELLAS
 // ==========================================
 function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   const grupo = new THREE.Group();
@@ -276,6 +309,9 @@ function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   grupo.position.set(x, 0, z);
   grupo.rotation.y = rotY;
   scene.add(grupo);
+
+  // Colisión sólida para que no se atraviesen
+  registrarObstaculo(x, z, 0.9, 0.9);
   return grupo;
 }
 
@@ -285,24 +321,27 @@ const guardias = [
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
 
+// Estrellas contenidas bajo el techo de cristal (y entre 1.5 y 4.6)
 const estrellas = [];
-for (let i = 0; i < 35; i++) {
+for (let i = 0; i < 30; i++) {
   const estrella = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.45, 0),
+    new THREE.OctahedronGeometry(0.35, 0),
     new THREE.MeshBasicMaterial({ color: "#ffee00" })
   );
+  const baseY = 2.4 + Math.random() * 2.1;
   estrella.position.set(
-    (Math.random() - 0.5) * 45,
-    6 + Math.random() * 8,
-    -Math.random() * 48
+    (Math.random() - 0.5) * 12,
+    baseY,
+    -2 - Math.random() * 39
   );
+  estrella.userData = { baseY };
   agregarBordeNegro(estrella);
   scene.add(estrella);
   estrellas.push(estrella);
 }
 
 // ==========================================
-// 5. PUERTAS, CUADROS Y PUNTOS DE CAMINO
+// 5. PUERTAS CON PERILLA SOLIDARIA, CUADROS Y CAMINOS
 // ==========================================
 const objetosInteractivos = [];
 const puertas = [];
@@ -319,11 +358,12 @@ function crearPuerta(ancho, alto, xBisagra, y, z, direccionGiro) {
   hoja.position.set(ancho / 2, alto / 2, 0);
   agregarBordeNegro(hoja);
 
+  // Perilla hija directa de `hoja` a media altura para moverse siempre con ella
   const manija = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.35, 0.36),
+    new THREE.BoxGeometry(0.14, 0.32, 0.36),
     new THREE.MeshBasicMaterial({ color: "#ffee00" })
   );
-  manija.position.set(ancho - 0.35, alto * 0.45, 0);
+  manija.position.set(ancho - 0.35, 0, 0);
   agregarBordeNegro(manija);
   hoja.add(manija);
 
@@ -353,7 +393,7 @@ OBRAS.forEach((obra) => {
   const grupoCuadro = new THREE.Group();
 
   const marco = new THREE.Mesh(
-    new THREE.BoxGeometry(2.6, 2.0, 0.18),
+    new THREE.BoxGeometry(2.6, 2.0, 0.16),
     new THREE.MeshBasicMaterial({ color: "#000000" })
   );
   grupoCuadro.add(marco);
@@ -384,7 +424,7 @@ OBRAS.forEach((obra) => {
   }
 
   const lienzo = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.7), materialLienzo);
-  lienzo.position.z = 0.1;
+  lienzo.position.z = 0.09;
   lienzo.userData = { tipoInteractivo: "obra", obra };
   grupoCuadro.add(lienzo);
 
@@ -397,7 +437,7 @@ OBRAS.forEach((obra) => {
 const labelSala = document.getElementById("nombre-sala");
 PUNTOS_CAMINO.forEach((punto) => {
   const anillo = new THREE.Mesh(
-    new THREE.RingGeometry(0.45, 0.75, 24),
+    new THREE.RingGeometry(0.45, 0.72, 24),
     new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide })
   );
   anillo.rotation.x = -Math.PI / 2;
@@ -408,7 +448,7 @@ PUNTOS_CAMINO.forEach((punto) => {
 });
 
 // ==========================================
-// 6. CONTROLES, PUERTAS (CLIC / E) Y COLISIÓN
+// 6. CONTROLES, PUERTAS (CLIC / E) Y COLISIÓN BIDIRECCIONAL
 // ==========================================
 let yaw = 0;
 let pitch = 0;
@@ -523,22 +563,40 @@ window.addEventListener("resize", () => {
 });
 
 // ==========================================
-// 7. BUCLE DE ANIMACIÓN Y LÍMITES
+// 7. BUCLE DE ANIMACIÓN Y COLISIONES SÓLIDAS
 // ==========================================
 const clock = new THREE.Clock();
+const RADIO_JUGADOR = 0.55;
 
-function aplicarLimitesPradera(posAnterior, posNueva) {
-  const dentroZ = posNueva.z > -9.6 && posNueva.z < 5.8;
-  if (posAnterior.z > -9.8 && dentroZ) {
-    if (posNueva.x < -7.5) posNueva.x = -7.5;
-    if (posNueva.x > 7.5) posNueva.x = 7.5;
-    if (posNueva.z > 5.5) posNueva.z = 5.5;
+function resolverColisiones(pos) {
+  const bloquesActivos = [...obstaculosSolidos];
 
-    const algunaPuertaAbierta = puertas.some(p => p.abierta);
-    if (posNueva.z < -9.35) {
-      const pasaPorHueco = Math.abs(posNueva.x) < 2.25 && algunaPuertaAbierta;
-      if (!pasaPorHueco) {
-        posNueva.z = -9.35;
+  // Si las puertas están cerradas, bloquean el hueco de z = -9.8 (x entre -2.5 y 2.5)
+  const algunaPuertaAbierta = puertas.some(p => p.abierta);
+  if (!algunaPuertaAbierta) {
+    bloquesActivos.push({
+      minX: -2.5,
+      maxX: 2.5,
+      minZ: -10.05,
+      maxZ: -9.55
+    });
+  }
+
+  for (const b of bloquesActivos) {
+    const closestX = Math.max(b.minX, Math.min(pos.x, b.maxX));
+    const closestZ = Math.max(b.minZ, Math.min(pos.z, b.maxZ));
+    const dx = pos.x - closestX;
+    const dz = pos.z - closestZ;
+    const distSq = dx * dx + dz * dz;
+
+    if (distSq < RADIO_JUGADOR * RADIO_JUGADOR) {
+      const dist = Math.sqrt(distSq);
+      if (dist > 0.0001) {
+        const overlap = RADIO_JUGADOR - dist;
+        pos.x += (dx / dist) * overlap;
+        pos.z += (dz / dist) * overlap;
+      } else {
+        pos.z += RADIO_JUGADOR;
       }
     }
   }
@@ -552,7 +610,6 @@ function animar() {
   camera.rotation.y = yaw;
   camera.rotation.x = pitch;
 
-  const posAnterior = camera.position.clone();
   const vel = 0.12;
   const dirZ = Number(Boolean(teclas["s"] || teclas["arrowdown"])) - Number(Boolean(teclas["w"] || teclas["arrowup"]));
   const dirX = Number(Boolean(teclas["d"] || teclas["arrowright"])) - Number(Boolean(teclas["a"] || teclas["arrowleft"]));
@@ -570,7 +627,7 @@ function animar() {
     }
   }
 
-  aplicarLimitesPradera(posAnterior, camera.position);
+  resolverColisiones(camera.position);
 
   puertas.forEach((p) => {
     const objetivo = p.abierta ? p.anguloAbierto : p.anguloCerrado;
@@ -579,7 +636,7 @@ function animar() {
 
   estrellas.forEach((e, i) => {
     e.rotation.y = t + i;
-    e.position.y += Math.sin(t * 2 + i) * 0.003;
+    e.position.y = e.userData.baseY + Math.sin(t * 2 + i) * 0.25;
   });
 
   guardias.forEach((g, i) => {
