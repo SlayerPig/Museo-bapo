@@ -1,15 +1,11 @@
 import * as THREE from 'three';
 
-// ==========================================
-// 1. CONFIGURACIÓN DE TUS OBRAS Y RECUERDOS
-// ==========================================
 const OBRAS = [
-  // --- SALA 1: LA PRADERA PRINCIPAL (x: -8..8, z: -10..6) ---
   {
     titulo: "Nuestro Primer Recuerdo",
     texto: "Aquí puedes escribir la historia de esta foto, un chiste interno o lo que más te gusta de ella.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto1.jpg",
+    archivo: "assets/fotos/Screenshot_20261211_144605.png",
     colorRespaldo: "#ff006e",
     pos: [-7.65, 2.2, -2],
     rotY: Math.PI / 2
@@ -18,7 +14,7 @@ const OBRAS = [
     titulo: "Momento Favorito #2",
     texto: "Otro texto bonito o gracioso para que lo lea cuando se acerque a este cuadro.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto2.jpg",
+    archivo: "assets/fotos/Screenshot_20261211_144634.png",
     colorRespaldo: "#ffbe0b",
     pos: [7.65, 2.2, -2],
     rotY: -Math.PI / 2
@@ -27,7 +23,7 @@ const OBRAS = [
     titulo: "Cuadro Trasero Izquierdo",
     texto: "Una dedicatoria especial junto a la salida de la pradera.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto3.jpg",
+    archivo: "assets/fotos/Screenshot_20261211_145106.png",
     colorRespaldo: "#00f5d4",
     pos: [-5.25, 2.2, -9.45],
     rotY: 0
@@ -36,13 +32,11 @@ const OBRAS = [
     titulo: "Cuadro Trasero Derecho",
     texto: "Otro recuerdo justo al lado de las puertas hacia el siguiente tramo.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto6.jpg",
+    archivo: "assets/fotos/Screenshot_20261211_144655.png",
     colorRespaldo: "#ff5400",
     pos: [5.25, 2.2, -9.45],
     rotY: 0
   },
-
-  // --- SALA 2: SALÓN DE RECUERDOS (x: -7..7, z: -25..-11) ---
   {
     titulo: "Video Especial #1",
     texto: "Este cuadro reproduce un video directo en la pared y también puedes verlo en grande aquí.",
@@ -61,8 +55,6 @@ const OBRAS = [
     pos: [6.45, 2.3, -18],
     rotY: -Math.PI / 2
   },
-
-  // --- SALA 3: EL RINCÓN FELIS JEJE (x: -7..7, z: -43..-29) ---
   {
     titulo: "Rincón Izquierdo",
     texto: "Una nota o foto especial en la pared rosa del Rincón Felis.",
@@ -107,9 +99,6 @@ const PUNTOS_CAMINO = [
   { pos: [0, 0.06, -36], sala: "💖 El Rincón Felis jeje" }
 ];
 
-// ==========================================
-// 2. SISTEMA DE CONTADOR DE BESITOS Y AUDIO
-// ==========================================
 const CLAVE_BESITOS = "museo_besitos_acumulados";
 let totalBesitos = parseInt(localStorage.getItem(CLAVE_BESITOS) || "0", 10);
 
@@ -126,9 +115,6 @@ const modalTexto = document.getElementById("modal-texto");
 let musicaActiva = false;
 spanBesitos.textContent = totalBesitos;
 
-// ==========================================
-// 3. ESCENA 3D, PAREDES COMPLETAS Y TECHO DE CRISTAL
-// ==========================================
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#1ea8ff");
 scene.fog = new THREE.Fog("#1ea8ff", 32, 80);
@@ -193,7 +179,6 @@ function crearTexturaAjedrez(color1, color2) {
   return tex;
 }
 
-// --- ZONA 1: LA PRADERA PRINCIPAL (x: -8..8, z: -10..6) ---
 const pisoPradera = new THREE.Mesh(
   new THREE.BoxGeometry(16, 0.4, 16),
   new THREE.MeshBasicMaterial({ color: "#39ff14" })
@@ -208,7 +193,6 @@ crearMuro(0.5, 4.5, 16.5, 8.0, 2.25, -2.0, "#8338ec");
 crearMuro(5.5, 4.5, 0.5, -5.25, 2.25, -9.8, "#ffbe0b");
 crearMuro(5.5, 4.5, 0.5, 5.25, 2.25, -9.8, "#ffbe0b");
 
-// --- PASILLO / PUENTE 1 ---
 const puente1 = new THREE.Mesh(
   new THREE.BoxGeometry(4.4, 0.4, 4.2),
   new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
@@ -219,7 +203,6 @@ scene.add(puente1);
 crearMuro(0.4, 4.5, 4.2, -2.2, 2.25, -10.5, "#ff006e");
 crearMuro(0.4, 4.5, 4.2, 2.2, 2.25, -10.5, "#00bbf9");
 
-// --- ZONA 2: SALÓN DE RECUERDOS ---
 const texMorado = crearTexturaAjedrez("#7b2cbf", "#1a0033");
 texMorado.repeat.set(4, 4);
 const pisoSala2 = new THREE.Mesh(
@@ -237,7 +220,6 @@ crearMuro(4.8, 5, 0.5, 4.6, 2.5, -11.2, "#00f5d4");
 crearMuro(4.8, 5, 0.5, -4.6, 2.5, -24.8, "#8338ec");
 crearMuro(4.8, 5, 0.5, 4.6, 2.5, -24.8, "#ffbe0b");
 
-// --- PASILLO / PUENTE 2 ---
 const puente2 = new THREE.Mesh(
   new THREE.BoxGeometry(4.4, 0.4, 4.4),
   new THREE.MeshBasicMaterial({ color: "#ffbe0b" })
@@ -248,7 +230,6 @@ scene.add(puente2);
 crearMuro(0.4, 5, 4.4, -2.2, 2.5, -26.8, "#8338ec");
 crearMuro(0.4, 5, 4.4, 2.2, 2.5, -26.8, "#ffbe0b");
 
-// --- ZONA 3: EL RINCÓN FELIS JEJE ---
 const texFeliz = crearTexturaAjedrez("#ff70a6", "#ffbe0b");
 texFeliz.repeat.set(4, 4);
 const pisoSala3 = new THREE.Mesh(
@@ -265,7 +246,6 @@ crearMuro(4.8, 5, 0.5, -4.6, 2.5, -29.0, "#ff70a6");
 crearMuro(4.8, 5, 0.5, 4.6, 2.5, -29.0, "#00f5d4");
 crearMuro(14.4, 5, 0.5, 0, 2.5, -43.0, "#ffbe0b");
 
-// --- TECHO DE CRISTAL SOBRE TODO EL MUSEO ---
 const techoCristal = new THREE.Mesh(
   new THREE.BoxGeometry(16.6, 0.15, 49.4),
   new THREE.MeshBasicMaterial({
@@ -278,9 +258,6 @@ techoCristal.position.set(0, 5.2, -18.5);
 agregarBordeNegro(techoCristal);
 scene.add(techoCristal);
 
-// ==========================================
-// 4. PERSONAJES, MESA DE UVAS Y SUSHI, MACETAS Y PELUCHES
-// ==========================================
 const objetosInteractivos = [];
 let posicionPodioLibro = new THREE.Vector3(0, 0, -34.6);
 
@@ -388,7 +365,6 @@ function crearMesaUvasYSushi(x, z, rotY = 0) {
   return mesaGrupo;
 }
 
-// Podio + libro combinados con una única hitbox amplia y sólida
 function crearPodioConLibro(x, z, datosNota) {
   const grupo = new THREE.Group();
   posicionPodioLibro = new THREE.Vector3(x, 0, z);
@@ -410,7 +386,6 @@ function crearPodioConLibro(x, z, datosNota) {
   libroGrupo.add(tapa, hojaIzq, hojaDer, lomo);
   grupo.add(libroGrupo);
 
-  // Hitbox combinada que cubre todo el podio y el libro abierto
   const hitboxCombinada = new THREE.Mesh(
     new THREE.BoxGeometry(1.15, 1.45, 1.15),
     new THREE.MeshBasicMaterial({ visible: false })
@@ -705,9 +680,6 @@ for (let i = 0; i < 28; i++) {
   estrellas.push(estrella);
 }
 
-// ==========================================
-// 5. TRENECITO CON RIELES EN EL SEGUNDO CUARTO
-// ==========================================
 const CENTRO_TREN_X = 0;
 const CENTRO_TREN_Z = -18;
 const RX_TREN = 3.2;
@@ -768,9 +740,6 @@ function actualizarPosicionTren(u) {
 }
 actualizarPosicionTren(0);
 
-// ==========================================
-// 6. SONIDO DE "CHUU CHUU" SUAVE POR PROXIMIDAD Y PUERTAS
-// ==========================================
 let audioCtx = null;
 let chuuGain = null;
 let chuuOsc = null;
@@ -832,9 +801,6 @@ function actualizarSonidoTren(camPos) {
   chuuGain.gain.setTargetAtTime(nivel, audioCtx.currentTime, 0.08);
 }
 
-// ==========================================
-// 7. PUERTAS DOBLES SIN PERILLAS, CUADROS Y CAMINOS
-// ==========================================
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
@@ -932,9 +898,23 @@ PUNTOS_CAMINO.forEach((punto) => {
   objetosInteractivos.push(anillo);
 });
 
-// ==========================================
-// 8. CONTROLES (MOUSE LIBRE SIN CLIC + MIRA CENTRAL)
-// ==========================================
+function actualizarSalaPorPosicion(z) {
+  if (!labelSala) return;
+  let nuevaSala = "🌱 La Pradera Principal";
+  if (z <= -29.0) {
+    nuevaSala = "💖 El Rincón Felis jeje";
+  } else if (z <= -23.4) {
+    nuevaSala = "🌈 Camino al Rincón";
+  } else if (z <= -12.6) {
+    nuevaSala = "🎬 Salón de Recuerdos";
+  } else if (z <= -8.2) {
+    nuevaSala = "🚪 Pasillo Colorido";
+  }
+  if (labelSala.textContent !== nuevaSala) {
+    labelSala.textContent = nuevaSala;
+  }
+}
+
 let yaw = 0;
 let pitch = 0;
 let destinoCamara = null;
@@ -1148,9 +1128,6 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// ==========================================
-// 9. BUCLE DE ANIMACIÓN, TREN Y COLISIONES SÓLIDAS
-// ==========================================
 const clock = new THREE.Clock();
 const RADIO_JUGADOR = 0.55;
 
@@ -1227,6 +1204,7 @@ function animar() {
   }
 
   resolverColisiones(camera.position);
+  actualizarSalaPorPosicion(camera.position.z);
   actualizarSonidoTren(camera.position);
 
   puertas.forEach((p) => {
