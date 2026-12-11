@@ -65,7 +65,6 @@ const OBRAS = [
   }
 ];
 
-// Puntos de teletransporte estilo Google Street View
 const PUNTOS_CAMINO = [
   { pos: [0, 0.05, 2], sala: "🌱 La Pradera Principal" },
   { pos: [0, 0.05, -4], sala: "🌱 La Pradera Principal" },
@@ -173,27 +172,21 @@ pisoPradera.position.set(0, -0.2, -2);
 agregarBordeNegro(pisoPradera);
 scene.add(pisoPradera);
 
-// Paredes que rodean La Pradera Principal (con hueco central en z = -9.8 para las puertas)
-const murosPradera = [
-  // Pared frontal (sur)
-  new THREE.Mesh(new THREE.BoxGeometry(16.4, 4.2, 0.4), new THREE.MeshBasicMaterial({ color: "#00bbf9" })),
-  // Pared izquierda (oeste)
-  new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.2, 16.2), new THREE.MeshBasicMaterial({ color: "#ff006e" })),
-  // Pared derecha (este)
-  new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.2, 16.2), new THREE.MeshBasicMaterial({ color: "#8338ec" })),
-  // Pared trasera izquierda (norte)
-  new THREE.Mesh(new THREE.BoxGeometry(5.5, 4.2, 0.4), new THREE.MeshBasicMaterial({ color: "#ffbe0b" })),
-  // Pared trasera derecha (norte)
-  new THREE.Mesh(new THREE.BoxGeometry(5.5, 4.2, 0.4), new THREE.MeshBasicMaterial({ color: "#ffbe0b" }))
+// Paredes perimetrales que rodean toda La Pradera Principal
+const configMurosPradera = [
+  { w: 16.4, h: 4.5, d: 0.5, x: 0, y: 2.25, z: 6.0, color: "#00bbf9" },     // Frontal (sur)
+  { w: 0.5, h: 4.5, d: 16.5, x: -8.0, y: 2.25, z: -2.0, color: "#ff006e" },   // Izquierda (oeste)
+  { w: 0.5, h: 4.5, d: 16.5, x: 8.0, y: 2.25, z: -2.0, color: "#8338ec" },    // Derecha (este)
+  { w: 5.5, h: 4.5, d: 0.5, x: -5.25, y: 2.25, z: -9.8, color: "#ffbe0b" },  // Trasera izq (hueco central -2.5..2.5)
+  { w: 5.5, h: 4.5, d: 0.5, x: 5.25, y: 2.25, z: -9.8, color: "#ffbe0b" }    // Trasera der
 ];
 
-murosPradera[0].position.set(0, 2.1, 6.0);
-murosPradera[1].position.set(-8.0, 2.1, -1.9);
-murosPradera[2].position.set(8.0, 2.1, -1.9);
-murosPradera[3].position.set(-5.25, 2.1, -9.8);
-murosPradera[4].position.set(5.25, 2.1, -9.8);
-
-murosPradera.forEach(muro => {
+configMurosPradera.forEach((m) => {
+  const muro = new THREE.Mesh(
+    new THREE.BoxGeometry(m.w, m.h, m.d),
+    new THREE.MeshBasicMaterial({ color: m.color })
+  );
+  muro.position.set(m.x, m.y, m.z);
   agregarBordeNegro(muro);
   scene.add(muro);
 });
@@ -353,7 +346,6 @@ function crearPuerta(ancho, alto, xBisagra, y, z, direccionGiro) {
   return estadoPuerta;
 }
 
-// Puertas dobles en la salida de La Pradera Principal (hueco x: -2.5 a +2.5, z: -9.8)
 crearPuerta(2.45, 3.8, -2.48, 0, -9.8, -1);
 crearPuerta(2.45, 3.8, 2.48, 0, -9.8, 1);
 
@@ -536,17 +528,12 @@ window.addEventListener("resize", () => {
 const clock = new THREE.Clock();
 
 function aplicarLimitesPradera(posAnterior, posNueva) {
-  // Si estás dentro del recinto de La Pradera (z entre -9.6 y 5.8, x entre -7.8 y 7.8)
   const dentroZ = posNueva.z > -9.6 && posNueva.z < 5.8;
-  const dentroX = posNueva.x > -7.8 && posNueva.x < 7.8;
-
   if (posAnterior.z > -9.8 && dentroZ) {
-    // Limitar paredes laterales y frontal de la pradera
     if (posNueva.x < -7.5) posNueva.x = -7.5;
     if (posNueva.x > 7.5) posNueva.x = 7.5;
     if (posNueva.z > 5.5) posNueva.z = 5.5;
 
-    // Pared trasera con hueco en x: -2.45 a +2.45
     const algunaPuertaAbierta = puertas.some(p => p.abierta);
     if (posNueva.z < -9.35) {
       const pasaPorHueco = Math.abs(posNueva.x) < 2.25 && algunaPuertaAbierta;
@@ -555,7 +542,6 @@ function aplicarLimitesPradera(posAnterior, posNueva) {
       }
     }
   }
-  void dentroX;
 }
 
 function animar() {
@@ -586,13 +572,11 @@ function animar() {
 
   aplicarLimitesPradera(posAnterior, camera.position);
 
-  // Animar puertas abatibles
   puertas.forEach((p) => {
     const objetivo = p.abierta ? p.anguloAbierto : p.anguloCerrado;
     p.pivote.rotation.y += (objetivo - p.pivote.rotation.y) * 0.1;
   });
 
-  // Animación idle de estrellas y guardias
   estrellas.forEach((e, i) => {
     e.rotation.y = t + i;
     e.position.y += Math.sin(t * 2 + i) * 0.003;
