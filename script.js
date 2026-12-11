@@ -32,6 +32,15 @@ const OBRAS = [
     pos: [-5.25, 2.2, -9.45],
     rotY: 0
   },
+  {
+    titulo: "Cuadro Trasero Derecho",
+    texto: "Otro recuerdo justo al lado de las puertas hacia el siguiente tramo.",
+    tipo: "imagen",
+    archivo: "assets/fotos/foto6.jpg",
+    colorRespaldo: "#ff5400",
+    pos: [5.25, 2.2, -9.45],
+    rotY: 0
+  },
 
   // --- SALA 2: SALÓN DE RECUERDOS (x: -7..7, z: -25..-11) ---
   {
@@ -54,6 +63,24 @@ const OBRAS = [
   },
 
   // --- SALA 3: EL RINCÓN FELIS JEJE (x: -7..7, z: -43..-29) ---
+  {
+    titulo: "Rincón Izquierdo",
+    texto: "Una nota o foto especial en la pared rosa del Rincón Felis.",
+    tipo: "imagen",
+    archivo: "assets/fotos/foto7.jpg",
+    colorRespaldo: "#00bbf9",
+    pos: [-6.65, 2.3, -36],
+    rotY: Math.PI / 2
+  },
+  {
+    titulo: "Rincón Derecho",
+    texto: "Otro detalle bonito en la pared turquesa antes de llegar al final.",
+    tipo: "imagen",
+    archivo: "assets/fotos/foto8.jpg",
+    colorRespaldo: "#ffbe0b",
+    pos: [6.65, 2.3, -36],
+    rotY: -Math.PI / 2
+  },
   {
     titulo: "El Rincón Felis jeje",
     texto: "Llegaste al final del recorrido. Gracias por pagar el besito de entrada ❤️",
@@ -339,7 +366,6 @@ function crearMaceta(x, z, colorMaceta, colorPlanta) {
   agregarBordeNegro(tallo);
   grupo.add(tallo);
 
-  // Hojas coloridas alrededor
   for (let i = 0; i < 4; i++) {
     const ang = (i * Math.PI) / 2;
     const hoja = new THREE.Mesh(
@@ -362,7 +388,6 @@ function crearMaceta(x, z, colorMaceta, colorPlanta) {
 function crearPelucheTiburon(x, z, rotY) {
   const grupo = new THREE.Group();
 
-  // Cuerpo regordete de peluche azul pastel
   const cuerpo = new THREE.Mesh(
     new THREE.BoxGeometry(0.75, 0.55, 1.25),
     new THREE.MeshBasicMaterial({ color: "#5bc0eb" })
@@ -371,7 +396,6 @@ function crearPelucheTiburon(x, z, rotY) {
   agregarBordeNegro(cuerpo);
   grupo.add(cuerpo);
 
-  // Panza clara
   const panza = new THREE.Mesh(
     new THREE.BoxGeometry(0.62, 0.22, 1.05),
     new THREE.MeshBasicMaterial({ color: "#e0fbfc" })
@@ -380,7 +404,6 @@ function crearPelucheTiburon(x, z, rotY) {
   agregarBordeNegro(panza);
   grupo.add(panza);
 
-  // Aleta dorsal arriba
   const aletaDorsal = new THREE.Mesh(
     new THREE.BoxGeometry(0.14, 0.42, 0.32),
     new THREE.MeshBasicMaterial({ color: "#3a86ff" })
@@ -390,7 +413,6 @@ function crearPelucheTiburon(x, z, rotY) {
   agregarBordeNegro(aletaDorsal);
   grupo.add(aletaDorsal);
 
-  // Aletas laterales
   [-0.5, 0.5].forEach(offsetX => {
     const aletaLat = new THREE.Mesh(
       new THREE.BoxGeometry(0.36, 0.1, 0.26),
@@ -402,7 +424,6 @@ function crearPelucheTiburon(x, z, rotY) {
     grupo.add(aletaLat);
   });
 
-  // Cola
   const cola = new THREE.Mesh(
     new THREE.BoxGeometry(0.14, 0.48, 0.22),
     new THREE.MeshBasicMaterial({ color: "#3a86ff" })
@@ -412,7 +433,6 @@ function crearPelucheTiburon(x, z, rotY) {
   agregarBordeNegro(cola);
   grupo.add(cola);
 
-  // Ojitos de botón negros
   [-0.22, 0.22].forEach(offsetX => {
     const ojo = new THREE.Mesh(
       new THREE.BoxGeometry(0.1, 0.1, 0.08),
@@ -422,7 +442,6 @@ function crearPelucheTiburon(x, z, rotY) {
     grupo.add(ojo);
   });
 
-  // Boca / dientecitos blancos
   const boca = new THREE.Mesh(
     new THREE.BoxGeometry(0.36, 0.1, 0.08),
     new THREE.MeshBasicMaterial({ color: "#ffffff" })
@@ -444,13 +463,11 @@ const guardias = [
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
 
-// Macetas en las 4 esquinas de La Pradera Principal (x: -8..8, z: -10..6)
 crearMaceta(-6.9,  4.9, "#ff006e", "#39ff14");
 crearMaceta( 6.9,  4.9, "#ffbe0b", "#00f5d4");
 crearMaceta(-6.9, -8.7, "#8338ec", "#39ff14");
 crearMaceta( 6.9, -8.7, "#fb5607", "#00f5d4");
 
-// Peluche de tiburón en la esquina frontal derecha de La Pradera Principal
 const pelucheTiburon = crearPelucheTiburon(5.3, 4.3, -Math.PI * 0.75);
 
 const estrellas = [];
@@ -478,9 +495,6 @@ const objetosInteractivos = [];
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
-/**
- * Crea una hoja de puerta limpia (sin perillas) con bisagra real.
- */
 function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
   const pivote = new THREE.Group();
   pivote.position.set(xBisagra, y, z);
@@ -793,7 +807,6 @@ function animar() {
     p.pivote.rotation.y += (objetivo - p.pivote.rotation.y) * 0.12;
   });
 
-  // Pequeño balanceo de peluche de tiburón
   pelucheTiburon.rotation.z = Math.sin(t * 2.2) * 0.04;
 
   estrellas.forEach((e, i) => {
