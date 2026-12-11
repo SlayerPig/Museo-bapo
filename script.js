@@ -272,7 +272,7 @@ agregarBordeNegro(techoCristal);
 scene.add(techoCristal);
 
 // ==========================================
-// 4. PERSONAJES TIPO SNAILCORE (SÓLIDOS) Y ESTRELLAS
+// 4. PERSONAJES, MACETAS, PELUCHE DE TIBURÓN Y ESTRELLAS
 // ==========================================
 function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   const grupo = new THREE.Group();
@@ -312,11 +312,146 @@ function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   return grupo;
 }
 
+function crearMaceta(x, z, colorMaceta, colorPlanta) {
+  const grupo = new THREE.Group();
+
+  const maceta = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.32, 0.65, 10),
+    new THREE.MeshBasicMaterial({ color: colorMaceta })
+  );
+  maceta.position.y = 0.325;
+  agregarBordeNegro(maceta);
+  grupo.add(maceta);
+
+  const tierra = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.4, 0.4, 0.08, 10),
+    new THREE.MeshBasicMaterial({ color: "#4a2c18" })
+  );
+  tierra.position.y = 0.63;
+  agregarBordeNegro(tierra);
+  grupo.add(tierra);
+
+  const tallo = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.07, 0.09, 0.55, 8),
+    new THREE.MeshBasicMaterial({ color: colorPlanta })
+  );
+  tallo.position.y = 0.9;
+  agregarBordeNegro(tallo);
+  grupo.add(tallo);
+
+  // Hojas coloridas alrededor
+  for (let i = 0; i < 4; i++) {
+    const ang = (i * Math.PI) / 2;
+    const hoja = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.1, 0.18),
+      new THREE.MeshBasicMaterial({ color: colorPlanta })
+    );
+    hoja.position.set(Math.cos(ang) * 0.24, 1.05 + (i % 2) * 0.1, Math.sin(ang) * 0.24);
+    hoja.rotation.y = -ang;
+    hoja.rotation.z = 0.35;
+    agregarBordeNegro(hoja);
+    grupo.add(hoja);
+  }
+
+  grupo.position.set(x, 0, z);
+  scene.add(grupo);
+  registrarObstaculo(x, z, 0.95, 0.95);
+  return grupo;
+}
+
+function crearPelucheTiburon(x, z, rotY) {
+  const grupo = new THREE.Group();
+
+  // Cuerpo regordete de peluche azul pastel
+  const cuerpo = new THREE.Mesh(
+    new THREE.BoxGeometry(0.75, 0.55, 1.25),
+    new THREE.MeshBasicMaterial({ color: "#5bc0eb" })
+  );
+  cuerpo.position.y = 0.38;
+  agregarBordeNegro(cuerpo);
+  grupo.add(cuerpo);
+
+  // Panza clara
+  const panza = new THREE.Mesh(
+    new THREE.BoxGeometry(0.62, 0.22, 1.05),
+    new THREE.MeshBasicMaterial({ color: "#e0fbfc" })
+  );
+  panza.position.set(0, 0.2, 0.05);
+  agregarBordeNegro(panza);
+  grupo.add(panza);
+
+  // Aleta dorsal arriba
+  const aletaDorsal = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.42, 0.32),
+    new THREE.MeshBasicMaterial({ color: "#3a86ff" })
+  );
+  aletaDorsal.position.set(0, 0.82, -0.05);
+  aletaDorsal.rotation.x = -0.3;
+  agregarBordeNegro(aletaDorsal);
+  grupo.add(aletaDorsal);
+
+  // Aletas laterales
+  [-0.5, 0.5].forEach(offsetX => {
+    const aletaLat = new THREE.Mesh(
+      new THREE.BoxGeometry(0.36, 0.1, 0.26),
+      new THREE.MeshBasicMaterial({ color: "#3a86ff" })
+    );
+    aletaLat.position.set(offsetX, 0.32, 0.1);
+    aletaLat.rotation.z = offsetX > 0 ? -0.25 : 0.25;
+    agregarBordeNegro(aletaLat);
+    grupo.add(aletaLat);
+  });
+
+  // Cola
+  const cola = new THREE.Mesh(
+    new THREE.BoxGeometry(0.14, 0.48, 0.22),
+    new THREE.MeshBasicMaterial({ color: "#3a86ff" })
+  );
+  cola.position.set(0, 0.48, -0.72);
+  cola.rotation.x = 0.45;
+  agregarBordeNegro(cola);
+  grupo.add(cola);
+
+  // Ojitos de botón negros
+  [-0.22, 0.22].forEach(offsetX => {
+    const ojo = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, 0.1, 0.08),
+      new THREE.MeshBasicMaterial({ color: "#000000" })
+    );
+    ojo.position.set(offsetX, 0.48, 0.63);
+    grupo.add(ojo);
+  });
+
+  // Boca / dientecitos blancos
+  const boca = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.1, 0.08),
+    new THREE.MeshBasicMaterial({ color: "#ffffff" })
+  );
+  boca.position.set(0, 0.29, 0.63);
+  agregarBordeNegro(boca);
+  grupo.add(boca);
+
+  grupo.position.set(x, 0, z);
+  grupo.rotation.y = rotY;
+  scene.add(grupo);
+  registrarObstaculo(x, z, 1.35, 1.35);
+  return grupo;
+}
+
 const guardias = [
   crearPersonajeSnail("#39ff14", "#ff006e", -3.2, -5.5, 0.4),
   crearPersonajeSnail("#ffbe0b", "#8338ec", 3.5, -15, -0.6),
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
+
+// Macetas en las 4 esquinas de La Pradera Principal (x: -8..8, z: -10..6)
+crearMaceta(-6.9,  4.9, "#ff006e", "#39ff14");
+crearMaceta( 6.9,  4.9, "#ffbe0b", "#00f5d4");
+crearMaceta(-6.9, -8.7, "#8338ec", "#39ff14");
+crearMaceta( 6.9, -8.7, "#fb5607", "#00f5d4");
+
+// Peluche de tiburón en la esquina frontal derecha de La Pradera Principal
+const pelucheTiburon = crearPelucheTiburon(5.3, 4.3, -Math.PI * 0.75);
 
 const estrellas = [];
 for (let i = 0; i < 28; i++) {
@@ -337,46 +472,14 @@ for (let i = 0; i < 28; i++) {
 }
 
 // ==========================================
-// 5. PUERTAS DOBLES CON PERILLAS EN EL BORDE CORRECTO
+// 5. PUERTAS DOBLES SIN PERILLAS, CUADROS Y CAMINOS
 // ==========================================
 const objetosInteractivos = [];
 const puertas = [];
 const textureLoader = new THREE.TextureLoader();
 
 /**
- * Crea una perilla compuesta (placa base + manija) en el borde libre de la hoja
- * (donde se encuentran las dos hojas al cerrar) por ambos lados.
- */
-function crearPerillaBordeCentral(xLocal, yLocal, zCara, ladoCara, puertaRef) {
-  const grupoPerilla = new THREE.Group();
-  grupoPerilla.position.set(xLocal, yLocal, zCara);
-
-  const placa = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.36, 0.04),
-    new THREE.MeshBasicMaterial({ color: "#111111" })
-  );
-  placa.position.z = ladoCara * 0.02;
-  agregarBordeNegro(placa);
-  grupoPerilla.add(placa);
-
-  const manija = new THREE.Mesh(
-    new THREE.BoxGeometry(0.1, 0.1, 0.15),
-    new THREE.MeshBasicMaterial({ color: "#ffee00" })
-  );
-  manija.position.z = ladoCara * 0.09;
-  agregarBordeNegro(manija);
-  grupoPerilla.add(manija);
-
-  placa.userData = { tipoInteractivo: "puerta", puerta: puertaRef };
-  manija.userData = { tipoInteractivo: "puerta", puerta: puertaRef };
-  objetosInteractivos.push(placa, manija);
-
-  return grupoPerilla;
-}
-
-/**
- * lado: -1 hoja izquierda (bisagra en xBisagra < 0, hoja hacia +X; borde central en +ancho/2 local)
- *       +1 hoja derecha   (bisagra en xBisagra > 0, hoja hacia -X; borde central en -ancho/2 local)
+ * Crea una hoja de puerta limpia (sin perillas) con bisagra real.
  */
 function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
   const pivote = new THREE.Group();
@@ -395,16 +498,8 @@ function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
     z,
     abierta: false,
     anguloCerrado: 0,
-    // Giran hacia el lado contrario de su lado X para abrir hacia adentro del pasillo
     anguloAbierto: -lado * (Math.PI * 0.45)
   };
-
-  // Perilla pegada al borde central (donde se juntan las dos hojas), no al lado de la bisagra
-  const xBordeCentralLocal = lado * (ancho / 2 - 0.22);
-  const yPerillaLocal = -0.15;
-
-  hoja.add(crearPerillaBordeCentral(xBordeCentralLocal, yPerillaLocal, grosorHoja / 2, 1, estadoPuerta));
-  hoja.add(crearPerillaBordeCentral(xBordeCentralLocal, yPerillaLocal, -grosorHoja / 2, -1, estadoPuerta));
 
   pivote.add(hoja);
   scene.add(pivote);
@@ -697,6 +792,9 @@ function animar() {
     const objetivo = p.abierta ? p.anguloAbierto : p.anguloCerrado;
     p.pivote.rotation.y += (objetivo - p.pivote.rotation.y) * 0.12;
   });
+
+  // Pequeño balanceo de peluche de tiburón
+  pelucheTiburon.rotation.z = Math.sin(t * 2.2) * 0.04;
 
   estrellas.forEach((e, i) => {
     e.rotation.y = t + i;
