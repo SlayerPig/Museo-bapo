@@ -93,7 +93,7 @@ const OBRAS = [
 ];
 
 const PUNTOS_CAMINO = [
-  { pos: [0, 0.06, 2], sala: "🌱 La Pradera Principal" },
+  { pos: [0, 0.06, 3.6], sala: "🌱 La Pradera Principal" },
   { pos: [0, 0.06, -4.5], sala: "🌱 La Pradera Principal" },
   { pos: [0, 0.06, -10.5], sala: "🚪 Pasillo Colorido" },
   { pos: [0, 0.06, -18], sala: "🎬 Salón de Recuerdos" },
@@ -128,7 +128,7 @@ scene.background = new THREE.Color("#1ea8ff");
 scene.fog = new THREE.Fog("#1ea8ff", 32, 80);
 
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 120);
-camera.position.set(0, 1.8, 3.5);
+camera.position.set(0, 1.8, 4.8);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -273,7 +273,7 @@ agregarBordeNegro(techoCristal);
 scene.add(techoCristal);
 
 // ==========================================
-// 4. PERSONAJES, MACETAS Y PELUCHES (DISTRIBUIDOS)
+// 4. PERSONAJES, MESA DE UVAS Y SUSHI, MACETAS Y PELUCHES
 // ==========================================
 function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
   const m = new THREE.Mesh(
@@ -284,6 +284,104 @@ function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
   m.rotation.set(rx, ry, rz);
   agregarBordeNegro(m);
   return m;
+}
+
+function crearMesaUvasYSushi(x, z, rotY = 0) {
+  const mesaGrupo = new THREE.Group();
+
+  // Patas y tablero de la mesa
+  const altoMesa = 0.85;
+  const wMesa = 1.8;
+  const dMesa = 1.0;
+
+  mesaGrupo.add(crearCajaBorde(wMesa, 0.1, dMesa, "#d97706", 0, altoMesa, 0));
+  [
+    [-wMesa / 2 + 0.12, -dMesa / 2 + 0.12],
+    [ wMesa / 2 - 0.12, -dMesa / 2 + 0.12],
+    [-wMesa / 2 + 0.12,  dMesa / 2 - 0.12],
+    [ wMesa / 2 - 0.12,  dMesa / 2 - 0.12]
+  ].forEach(([px, pz]) => {
+    mesaGrupo.add(crearCajaBorde(0.12, altoMesa, 0.12, "#92400e", px, altoMesa / 2, pz));
+  });
+
+  const ySuperficie = altoMesa + 0.05;
+
+  // --- PLATO CON UVAS (izquierda de la mesa) ---
+  const platoUvas = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.24, 0.05, 16),
+    new THREE.MeshBasicMaterial({ color: "#ffffff" })
+  );
+  platoUvas.position.set(-0.45, ySuperficie + 0.025, 0);
+  agregarBordeNegro(platoUvas);
+  mesaGrupo.add(platoUvas);
+
+  const offsetsUvas = [
+    [-0.08, 0.06, -0.06, "#7209b7"],
+    [ 0.0,  0.07, -0.04, "#8338ec"],
+    [ 0.08, 0.06, -0.06, "#7209b7"],
+    [-0.05, 0.07,  0.03, "#8338ec"],
+    [ 0.05, 0.07,  0.03, "#7209b7"],
+    [ 0.0,  0.13, -0.01, "#9d4edd"]
+  ];
+  offsetsUvas.forEach(([ux, uy, uz, col]) => {
+    const uva = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.065, 1),
+      new THREE.MeshBasicMaterial({ color: col })
+    );
+    uva.position.set(-0.45 + ux, ySuperficie + uy, uz);
+    agregarBordeNegro(uva);
+    mesaGrupo.add(uva);
+  });
+
+  // --- PLATO CON SUSHI (derecha de la mesa) ---
+  const platoSushi = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.24, 0.05, 16),
+    new THREE.MeshBasicMaterial({ color: "#f8f9fa" })
+  );
+  platoSushi.position.set(0.45, ySuperficie + 0.025, 0);
+  agregarBordeNegro(platoSushi);
+  mesaGrupo.add(platoSushi);
+
+  // Piezas de maki/rollito de sushi (arroz blanco, alga oscura y centro salmón)
+  const piezasSushi = [
+    [0.33, -0.08],
+    [0.45, -0.10],
+    [0.57, -0.08],
+    [0.37,  0.06],
+    [0.49,  0.06],
+    [0.59,  0.05]
+  ];
+  piezasSushi.forEach(([sx, sz]) => {
+    const rollo = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.068, 0.068, 0.09, 12),
+      new THREE.MeshBasicMaterial({ color: "#ffffff" })
+    );
+    rollo.position.set(sx, ySuperficie + 0.07, sz);
+    agregarBordeNegro(rollo);
+    mesaGrupo.add(rollo);
+
+    const alga = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.071, 0.071, 0.045, 12),
+      new THREE.MeshBasicMaterial({ color: "#1b4332" })
+    );
+    alga.position.set(sx, ySuperficie + 0.07, sz);
+    agregarBordeNegro(alga);
+    mesaGrupo.add(alga);
+
+    const salmon = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.03, 0.03, 0.095, 10),
+      new THREE.MeshBasicMaterial({ color: "#ff6b6b" })
+    );
+    salmon.position.set(sx, ySuperficie + 0.072, sz);
+    agregarBordeNegro(salmon);
+    mesaGrupo.add(salmon);
+  });
+
+  mesaGrupo.position.set(x, 0, z);
+  mesaGrupo.rotation.y = rotY;
+  scene.add(mesaGrupo);
+  registrarObstaculo(x, z, wMesa, dMesa);
+  return mesaGrupo;
 }
 
 function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
@@ -389,7 +487,6 @@ function crearPelucheTiburon(x, z, rotY) {
   return grupo;
 }
 
-// Marcianito gatuno kawaii sentado y sonrojado con antenas
 function crearPelucheMarcianitoKawaii(x, z, rotY) {
   const grupo = new THREE.Group();
   const verdeKawaii = "#72efdd";
@@ -424,7 +521,6 @@ function crearPelucheMarcianitoKawaii(x, z, rotY) {
   return grupo;
 }
 
-// Generador de peluches variados distribuidos por todo el mapa
 function crearPelucheVariado(tipo, x, z, rotY) {
   const g = new THREE.Group();
 
@@ -526,6 +622,9 @@ const guardias = [
   crearPersonajeSnail("#00f5d4", "#ff5400", -3.5, -39, 0.5)
 ];
 
+// Mesa con uvas y sushi en la sala de inicio
+crearMesaUvasYSushi(0, 1.6, 0);
+
 crearMaceta(-6.9,  4.9, "#ff006e", "#39ff14");
 crearMaceta( 6.9,  4.9, "#ffbe0b", "#00f5d4");
 crearMaceta(-6.9, -8.7, "#8338ec", "#39ff14");
@@ -534,7 +633,6 @@ crearMaceta( 6.9, -8.7, "#fb5607", "#00f5d4");
 const pelucheTiburon = crearPelucheTiburon(5.3, 4.3, -Math.PI * 0.75);
 const pelucheMarcianito = crearPelucheMarcianitoKawaii(-5.3, 4.3, Math.PI * 0.75);
 
-// Peluches orientados hacia el centro/recorrido en vez de las esquinas
 crearPelucheVariado("conejo",       -5.6, -12.5,  2.35);
 crearPelucheVariado("pinguino",      5.6, -12.5, -2.35);
 crearPelucheVariado("buey",         -5.6, -23.5,  0.85);
