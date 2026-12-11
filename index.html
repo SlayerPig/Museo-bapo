@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Museo Interactivo</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Import Map para Three.js desde CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- PANTALLA DE ENTRADA (PEAJE DE BESITOS) -->
+  <div id="pantalla-entrada">
+    <div class="caja-peaje">
+      <h1>Entrar al museo<br><span>costo 1 besito</span></h1>
+      <p class="pregunta">¿entrar?</p>
+      <div class="botones-si">
+        <button class="btn-si" data-opcion="1">sí</button>
+        <button class="btn-si" data-opcion="2">sí</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD (INTERFAZ SOBRE EL MUNDO 3D) -->
+  <div id="hud" class="oculto">
+    <div id="contador-besitos">💋 Besitos pagados: <span id="num-besitos">0</span></div>
+    <div id="nombre-sala">🌱 La Pradera Principal</div>
+    <button id="btn-musica" title="Música">🔊 Música</button>
+    <div id="ayuda-controles">
+      🖱️ Arrastra para mirar • 🟢 Toca círculos del suelo o usa WASD/Flechas • 🖼️ Toca un cuadro
+    </div>
+  </div>
+
+  <!-- MODAL PARA LEER TEXTOS Y VER OBRAS -->
+  <div id="modal-obra" class="oculto">
+    <div class="contenido-modal">
+      <button id="cerrar-modal">✖</button>
+      <h2 id="modal-titulo">Título de la obra</h2>
+      <div id="modal-media"></div>
+      <p id="modal-texto">Aquí va tu dedicatoria o historia...</p>
+    </div>
+  </div>
+
+  <!-- AUDIO DE FONDO (Pon tu archivo en assets/audio/musica.mp3) -->
+  <audio id="musica-fondo" loop>
+    <source src="assets/audio/musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
