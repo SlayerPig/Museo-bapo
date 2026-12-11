@@ -112,39 +112,13 @@ const hud = document.getElementById("hud");
 const spanBesitos = document.getElementById("num-besitos");
 const musica = document.getElementById("musica-fondo");
 const btnMusica = document.getElementById("btn-musica");
+const modalObra = document.getElementById("modal-obra");
+const modalTitulo = document.getElementById("modal-titulo");
+const modalMedia = document.getElementById("modal-media");
+const modalTexto = document.getElementById("modal-texto");
+
 let musicaActiva = false;
-
 spanBesitos.textContent = totalBesitos;
-
-document.querySelectorAll(".btn-si").forEach(btn => {
-  btn.addEventListener("click", () => {
-    totalBesitos += 1;
-    localStorage.setItem(CLAVE_BESITOS, totalBesitos.toString());
-    spanBesitos.textContent = totalBesitos;
-
-    pantallaEntrada.classList.add("oculto");
-    hud.classList.remove("oculto");
-
-    musica.play().then(() => {
-      musicaActiva = true;
-      btnMusica.textContent = "🔊 Música";
-    }).catch(() => {
-      btnMusica.textContent = "🔇 Sin audio";
-    });
-  });
-});
-
-btnMusica.addEventListener("click", () => {
-  if (musicaActiva) {
-    musica.pause();
-    musicaActiva = false;
-    btnMusica.textContent = "🔇 Música";
-  } else {
-    musica.play();
-    musicaActiva = true;
-    btnMusica.textContent = "🔊 Música";
-  }
-});
 
 // ==========================================
 // 3. ESCENA 3D, PAREDES COMPLETAS Y TECHO DE CRISTAL
@@ -299,8 +273,19 @@ agregarBordeNegro(techoCristal);
 scene.add(techoCristal);
 
 // ==========================================
-// 4. PERSONAJES, MACETAS, PELUCHE DE TIBURÓN Y ESTRELLAS
+// 4. PERSONAJES, MACETAS Y PELUCHES (DISTRIBUIDOS)
 // ==========================================
+function crearCajaBorde(w, h, d, color, x, y, z, rx = 0, ry = 0, rz = 0) {
+  const m = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshBasicMaterial({ color })
+  );
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  agregarBordeNegro(m);
+  return m;
+}
+
 function crearPersonajeSnail(colorCuerpo, colorRopa, x, z, rotY) {
   const grupo = new THREE.Group();
 
@@ -387,74 +372,170 @@ function crearMaceta(x, z, colorMaceta, colorPlanta) {
 
 function crearPelucheTiburon(x, z, rotY) {
   const grupo = new THREE.Group();
-
-  const cuerpo = new THREE.Mesh(
-    new THREE.BoxGeometry(0.75, 0.55, 1.25),
-    new THREE.MeshBasicMaterial({ color: "#5bc0eb" })
-  );
-  cuerpo.position.y = 0.38;
-  agregarBordeNegro(cuerpo);
-  grupo.add(cuerpo);
-
-  const panza = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.22, 1.05),
-    new THREE.MeshBasicMaterial({ color: "#e0fbfc" })
-  );
-  panza.position.set(0, 0.2, 0.05);
-  agregarBordeNegro(panza);
-  grupo.add(panza);
-
-  const aletaDorsal = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.42, 0.32),
-    new THREE.MeshBasicMaterial({ color: "#3a86ff" })
-  );
-  aletaDorsal.position.set(0, 0.82, -0.05);
-  aletaDorsal.rotation.x = -0.3;
-  agregarBordeNegro(aletaDorsal);
-  grupo.add(aletaDorsal);
-
-  [-0.5, 0.5].forEach(offsetX => {
-    const aletaLat = new THREE.Mesh(
-      new THREE.BoxGeometry(0.36, 0.1, 0.26),
-      new THREE.MeshBasicMaterial({ color: "#3a86ff" })
-    );
-    aletaLat.position.set(offsetX, 0.32, 0.1);
-    aletaLat.rotation.z = offsetX > 0 ? -0.25 : 0.25;
-    agregarBordeNegro(aletaLat);
-    grupo.add(aletaLat);
-  });
-
-  const cola = new THREE.Mesh(
-    new THREE.BoxGeometry(0.14, 0.48, 0.22),
-    new THREE.MeshBasicMaterial({ color: "#3a86ff" })
-  );
-  cola.position.set(0, 0.48, -0.72);
-  cola.rotation.x = 0.45;
-  agregarBordeNegro(cola);
-  grupo.add(cola);
-
-  [-0.22, 0.22].forEach(offsetX => {
-    const ojo = new THREE.Mesh(
-      new THREE.BoxGeometry(0.1, 0.1, 0.08),
-      new THREE.MeshBasicMaterial({ color: "#000000" })
-    );
-    ojo.position.set(offsetX, 0.48, 0.63);
-    grupo.add(ojo);
-  });
-
-  const boca = new THREE.Mesh(
-    new THREE.BoxGeometry(0.36, 0.1, 0.08),
-    new THREE.MeshBasicMaterial({ color: "#ffffff" })
-  );
-  boca.position.set(0, 0.29, 0.63);
-  agregarBordeNegro(boca);
-  grupo.add(boca);
+  grupo.add(crearCajaBorde(0.75, 0.55, 1.25, "#5bc0eb", 0, 0.38, 0));
+  grupo.add(crearCajaBorde(0.62, 0.22, 1.05, "#e0fbfc", 0, 0.2, 0.05));
+  grupo.add(crearCajaBorde(0.14, 0.42, 0.32, "#3a86ff", 0, 0.82, -0.05, -0.3));
+  grupo.add(crearCajaBorde(0.36, 0.1, 0.26, "#3a86ff", -0.5, 0.32, 0.1, 0, 0, 0.25));
+  grupo.add(crearCajaBorde(0.36, 0.1, 0.26, "#3a86ff", 0.5, 0.32, 0.1, 0, 0, -0.25));
+  grupo.add(crearCajaBorde(0.14, 0.48, 0.22, "#3a86ff", 0, 0.48, -0.72, 0.45));
+  grupo.add(crearCajaBorde(0.1, 0.1, 0.08, "#000000", -0.22, 0.48, 0.63));
+  grupo.add(crearCajaBorde(0.1, 0.1, 0.08, "#000000", 0.22, 0.48, 0.63));
+  grupo.add(crearCajaBorde(0.36, 0.1, 0.08, "#ffffff", 0, 0.29, 0.63));
 
   grupo.position.set(x, 0, z);
   grupo.rotation.y = rotY;
   scene.add(grupo);
   registrarObstaculo(x, z, 1.35, 1.35);
   return grupo;
+}
+
+// Marcianito gatuno kawaii sentado y sonrojado con antenas
+function crearPelucheMarcianitoKawaii(x, z, rotY) {
+  const grupo = new THREE.Group();
+  const verdeKawaii = "#72efdd";
+  const verdeOscuro = "#48bfe3";
+  const rubor = "#ff70a6";
+
+  // Cuerpo sentado
+  grupo.add(crearCajaBorde(0.62, 0.52, 0.56, verdeKawaii, 0, 0.34, 0));
+  // Piernitas estiradas sentado
+  grupo.add(crearCajaBorde(0.22, 0.16, 0.42, verdeKawaii, -0.2, 0.12, 0.34));
+  grupo.add(crearCajaBorde(0.22, 0.16, 0.42, verdeKawaii, 0.2, 0.12, 0.34));
+  // Brazos
+  grupo.add(crearCajaBorde(0.16, 0.32, 0.16, verdeKawaii, -0.38, 0.38, 0.06, 0.3, 0, 0.25));
+  grupo.add(crearCajaBorde(0.16, 0.32, 0.16, verdeKawaii, 0.38, 0.38, 0.06, 0.3, 0, -0.25));
+
+  // Cabeza ancha kawaii
+  grupo.add(crearCajaBorde(0.82, 0.62, 0.68, verdeKawaii, 0, 0.88, 0.02));
+  // Orejitas gatunas sutiles arriba
+  grupo.add(crearCajaBorde(0.18, 0.16, 0.16, verdeOscuro, -0.28, 1.24, 0.02, 0, 0, 0.22));
+  grupo.add(crearCajaBorde(0.18, 0.16, 0.16, verdeOscuro, 0.28, 1.24, 0.02, 0, 0, -0.22));
+
+  // Antenas con bolitas
+  grupo.add(crearCajaBorde(0.06, 0.32, 0.06, verdeOscuro, -0.18, 1.34, 0.02, 0, 0, 0.25));
+  grupo.add(crearCajaBorde(0.14, 0.14, 0.14, "#ffee00", -0.23, 1.5, 0.02));
+  grupo.add(crearCajaBorde(0.06, 0.32, 0.06, verdeOscuro, 0.18, 1.34, 0.02, 0, 0, -0.25));
+  grupo.add(crearCajaBorde(0.14, 0.14, 0.14, "#ffee00", 0.23, 1.5, 0.02));
+
+  // Ojos grandes y mejillas sonrojadas
+  grupo.add(crearCajaBorde(0.14, 0.16, 0.06, "#111111", -0.22, 0.9, 0.36));
+  grupo.add(crearCajaBorde(0.14, 0.16, 0.06, "#111111", 0.22, 0.9, 0.36));
+  grupo.add(crearCajaBorde(0.16, 0.09, 0.06, rubor, -0.31, 0.78, 0.36));
+  grupo.add(crearCajaBorde(0.16, 0.09, 0.06, rubor, 0.31, 0.78, 0.36));
+  // Boca gatuna (:3)
+  grupo.add(crearCajaBorde(0.14, 0.06, 0.06, "#111111", 0, 0.77, 0.36));
+
+  grupo.position.set(x, 0, z);
+  grupo.rotation.y = rotY;
+  scene.add(grupo);
+  registrarObstaculo(x, z, 1.0, 1.0);
+  return grupo;
+}
+
+// Generador de peluches variados distribuidos por todo el mapa
+function crearPelucheVariado(tipo, x, z, rotY) {
+  const g = new THREE.Group();
+
+  if (tipo === "conejo") {
+    g.add(crearCajaBorde(0.56, 0.52, 0.48, "#ffffff", 0, 0.32, 0));
+    g.add(crearCajaBorde(0.54, 0.48, 0.48, "#ffffff", 0, 0.8, 0.04));
+    g.add(crearCajaBorde(0.14, 0.44, 0.12, "#ffffff", -0.15, 1.22, 0.04));
+    g.add(crearCajaBorde(0.14, 0.44, 0.12, "#ffffff", 0.15, 1.22, 0.04));
+    g.add(crearCajaBorde(0.08, 0.28, 0.06, "#ff9ebb", -0.15, 1.22, 0.08));
+    g.add(crearCajaBorde(0.08, 0.28, 0.06, "#ff9ebb", 0.15, 1.22, 0.08));
+    g.add(crearCajaBorde(0.09, 0.09, 0.06, "#000", -0.14, 0.82, 0.29));
+    g.add(crearCajaBorde(0.09, 0.09, 0.06, "#000", 0.14, 0.82, 0.29));
+  } else if (tipo === "pinguino") {
+    g.add(crearCajaBorde(0.58, 0.82, 0.52, "#1d2d44", 0, 0.45, 0));
+    g.add(crearCajaBorde(0.4, 0.62, 0.14, "#ffffff", 0, 0.4, 0.22));
+    g.add(crearCajaBorde(0.14, 0.42, 0.22, "#1d2d44", -0.35, 0.52, 0, 0, 0, 0.35));
+    g.add(crearCajaBorde(0.14, 0.42, 0.22, "#1d2d44", 0.35, 0.52, 0, 0, 0, -0.35));
+    g.add(crearCajaBorde(0.16, 0.1, 0.14, "#ff9e00", 0, 0.68, 0.31));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#fff", -0.14, 0.78, 0.27));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#fff", 0.14, 0.78, 0.27));
+  } else if (tipo === "buey") {
+    g.add(crearCajaBorde(0.68, 0.56, 0.62, "#8b5a2b", 0, 0.34, 0));
+    g.add(crearCajaBorde(0.58, 0.5, 0.54, "#8b5a2b", 0, 0.82, 0.06));
+    g.add(crearCajaBorde(0.1, 0.26, 0.1, "#f4e4c1", -0.24, 1.16, 0.06, 0, 0, 0.35));
+    g.add(crearCajaBorde(0.1, 0.26, 0.1, "#f4e4c1", 0.24, 1.16, 0.06, 0, 0, -0.35));
+    g.add(crearCajaBorde(0.42, 0.22, 0.14, "#d2a679", 0, 0.72, 0.34));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#000", -0.16, 0.88, 0.34));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#000", 0.16, 0.88, 0.34));
+  } else if (tipo === "mapache") {
+    g.add(crearCajaBorde(0.6, 0.54, 0.52, "#7d8597", 0, 0.33, 0));
+    g.add(crearCajaBorde(0.58, 0.48, 0.5, "#7d8597", 0, 0.78, 0.04));
+    g.add(crearCajaBorde(0.48, 0.14, 0.08, "#2b2d42", 0, 0.82, 0.3));
+    g.add(crearCajaBorde(0.14, 0.14, 0.12, "#2b2d42", -0.22, 1.06, 0.04));
+    g.add(crearCajaBorde(0.14, 0.14, 0.12, "#2b2d42", 0.22, 1.06, 0.04));
+    g.add(crearCajaBorde(0.16, 0.16, 0.45, "#2b2d42", 0, 0.28, -0.42, 0.4));
+  } else if (tipo === "carinosito") {
+    // Osito cariñosito rosita con pancita de arcoíris
+    g.add(crearCajaBorde(0.64, 0.6, 0.54, "#ff70a6", 0, 0.36, 0));
+    g.add(crearCajaBorde(0.6, 0.52, 0.52, "#ff70a6", 0, 0.86, 0.02));
+    g.add(crearCajaBorde(0.16, 0.16, 0.14, "#ff70a6", -0.24, 1.15, 0.02));
+    g.add(crearCajaBorde(0.16, 0.16, 0.14, "#ff70a6", 0.24, 1.15, 0.02));
+    // Pancita con franjas arcoíris
+    g.add(crearCajaBorde(0.34, 0.1, 0.08, "#ff0000", 0, 0.46, 0.28));
+    g.add(crearCajaBorde(0.34, 0.09, 0.08, "#ffee00", 0, 0.36, 0.28));
+    g.add(crearCajaBorde(0.34, 0.09, 0.08, "#00bbf9", 0, 0.27, 0.28));
+    g.add(crearCajaBorde(0.1, 0.1, 0.06, "#111", -0.15, 0.88, 0.29));
+    g.add(crearCajaBorde(0.1, 0.1, 0.06, "#111", 0.15, 0.88, 0.29));
+  } else if (tipo === "jengibre") {
+    // Peluche de galleta de jengibre con carita
+    const galleta = "#c68642";
+    g.add(crearCajaBorde(0.54, 0.64, 0.24, galleta, 0, 0.42, 0));
+    g.add(crearCajaBorde(0.56, 0.52, 0.24, galleta, 0, 0.94, 0));
+    g.add(crearCajaBorde(0.38, 0.16, 0.22, galleta, 0, 0.56, 0));
+    g.add(crearCajaBorde(0.18, 0.34, 0.22, galleta, -0.16, 0.16, 0));
+    g.add(crearCajaBorde(0.18, 0.34, 0.22, galleta, 0.16, 0.16, 0));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", -0.14, 0.98, 0.14));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", 0.14, 0.98, 0.14));
+    g.add(crearCajaBorde(0.16, 0.07, 0.06, "#ff006e", 0, 0.82, 0.14));
+    g.add(crearCajaBorde(0.08, 0.08, 0.08, "#39ff14", 0, 0.52, 0.14));
+  } else if (tipo === "murcielaga") {
+    // Murciélaga de peluche moradita
+    const morado = "#9d4edd";
+    g.add(crearCajaBorde(0.56, 0.56, 0.48, morado, 0, 0.34, 0));
+    g.add(crearCajaBorde(0.56, 0.48, 0.48, morado, 0, 0.8, 0.02));
+    // Alas moradas desplegadas
+    g.add(crearCajaBorde(0.56, 0.34, 0.1, "#7b2cbf", -0.52, 0.46, -0.04, 0, 0, 0.2));
+    g.add(crearCajaBorde(0.56, 0.34, 0.1, "#7b2cbf", 0.52, 0.46, -0.04, 0, 0, -0.2));
+    // Orejas picudas
+    g.add(crearCajaBorde(0.16, 0.26, 0.12, morado, -0.2, 1.14, 0.02, 0, 0, 0.25));
+    g.add(crearCajaBorde(0.16, 0.26, 0.12, morado, 0.2, 1.14, 0.02, 0, 0, -0.25));
+    g.add(crearCajaBorde(0.1, 0.1, 0.06, "#ffee00", -0.14, 0.84, 0.27));
+    g.add(crearCajaBorde(0.1, 0.1, 0.06, "#ffee00", 0.14, 0.84, 0.27));
+  } else if (tipo === "polar") {
+    // Oso polar de peluche
+    const blancoNieve = "#f8f9fa";
+    g.add(crearCajaBorde(0.68, 0.62, 0.6, blancoNieve, 0, 0.38, 0));
+    g.add(crearCajaBorde(0.6, 0.52, 0.56, blancoNieve, 0, 0.88, 0.05));
+    g.add(crearCajaBorde(0.16, 0.16, 0.14, blancoNieve, -0.24, 1.16, 0.05));
+    g.add(crearCajaBorde(0.16, 0.16, 0.14, blancoNieve, 0.24, 1.16, 0.05));
+    g.add(crearCajaBorde(0.2, 0.14, 0.12, "#e9ecef", 0, 0.82, 0.34));
+    g.add(crearCajaBorde(0.1, 0.08, 0.06, "#111", 0, 0.88, 0.41));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", -0.16, 0.94, 0.34));
+    g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", 0.16, 0.94, 0.34));
+  } else if (tipo === "brontosaurio") {
+    // Brontosaurio gris con cuello y cola largos
+    const gris = "#8d99ae";
+    g.add(crearCajaBorde(0.68, 0.56, 0.95, gris, 0, 0.45, 0));
+    g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, -0.24, 0.21, 0.32));
+    g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, 0.24, 0.21, 0.32));
+    g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, -0.24, 0.21, -0.32));
+    g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, 0.24, 0.21, -0.32));
+    // Cuello largo y cabeza
+    g.add(crearCajaBorde(0.28, 0.68, 0.28, gris, 0, 0.86, 0.38, 0.32));
+    g.add(crearCajaBorde(0.34, 0.24, 0.42, gris, 0, 1.2, 0.56));
+    // Cola
+    g.add(crearCajaBorde(0.24, 0.22, 0.72, gris, 0, 0.46, -0.72, -0.25));
+  }
+
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+  scene.add(g);
+  registrarObstaculo(x, z, 1.15, 1.15);
+  return g;
 }
 
 const guardias = [
@@ -469,6 +550,20 @@ crearMaceta(-6.9, -8.7, "#8338ec", "#39ff14");
 crearMaceta( 6.9, -8.7, "#fb5607", "#00f5d4");
 
 const pelucheTiburon = crearPelucheTiburon(5.3, 4.3, -Math.PI * 0.75);
+const pelucheMarcianito = crearPelucheMarcianitoKawaii(-5.3, 4.3, Math.PI * 0.75);
+
+// Peluches repartidos por distintas zonas para evitar saturar un solo cuarto
+crearPelucheVariado("conejo",       -5.6, -12.5, 0.5);   // Salón de Recuerdos (esquina)
+crearPelucheVariado("pinguino",      5.6, -12.5, -0.5);  // Salón de Recuerdos (esquina)
+crearPelucheVariado("buey",         -5.6, -23.5, 0.8);   // Salón de Recuerdos (trasera)
+crearPelucheVariado("mapache",       5.6, -23.5, -0.8);  // Salón de Recuerdos (trasera)
+
+crearPelucheVariado("carinosito",  -5.6, -30.5, 0.6);   // Rincón Felis (entrada izq)
+crearPelucheVariado("jengibre",      5.6, -30.5, -0.6);  // Rincón Felis (entrada der)
+crearPelucheVariado("murcielaga",  -5.6, -41.5, 0.9);   // Rincón Felis (fondo izq)
+crearPelucheVariado("polar",         5.6, -41.5, -0.9);  // Rincón Felis (fondo der)
+crearPelucheVariado("brontosaurio",-4.2, -36.0, Math.PI / 2); // Rincón Felis (lateral izq)
+crearPelucheVariado("brontosaurio", 4.2, -36.0, -Math.PI / 2); // Rincón Felis (lateral der)
 
 const estrellas = [];
 for (let i = 0; i < 28; i++) {
@@ -489,7 +584,148 @@ for (let i = 0; i < 28; i++) {
 }
 
 // ==========================================
-// 5. PUERTAS DOBLES SIN PERILLAS, CUADROS Y CAMINOS
+// 5. TRENECITO CON RIELES EN EL SEGUNDO CUARTO
+// ==========================================
+// Circuito ovalado dentro del Salón de Recuerdos (centro en x = 0, z = -18)
+const CENTRO_TREN_X = 0;
+const CENTRO_TREN_Z = -18;
+const RX_TREN = 3.2;
+const RZ_TREN = 3.4;
+
+function puntoEnVia(u) {
+  // u de 0 a 1
+  const ang = u * Math.PI * 2;
+  return {
+    x: CENTRO_TREN_X + Math.cos(ang) * RX_TREN,
+    z: CENTRO_TREN_Z + Math.sin(ang) * RZ_TREN,
+    ang
+  };
+}
+
+// Dibujar rieles y durmientes en el piso (y = 0.05)
+const segmentosVia = 72;
+for (let i = 0; i < segmentosVia; i++) {
+  const u1 = i / segmentosVia;
+  const u2 = (i + 1) / segmentosVia;
+  const p1 = puntoEnVia(u1);
+  const p2 = puntoEnVia(u2);
+  const mx = (p1.x + p2.x) / 2;
+  const mz = (p1.z + p2.z) / 2;
+  const dx = p2.x - p1.x;
+  const dz = p2.z - p1.z;
+  const largo = Math.hypot(dx, dz) + 0.04;
+  const yawVia = Math.atan2(dx, dz);
+
+  // Durmiente
+  const durmiente = crearCajaBorde(0.62, 0.04, 0.14, "#6f4518", mx, 0.03, mz, 0, yawVia, 0);
+  scene.add(durmiente);
+
+  // Dos rieles paralelos
+  const nx = -Math.sin(yawVia) * 0.18;
+  const nz = Math.cos(yawVia) * 0.18;
+  scene.add(crearCajaBorde(0.06, 0.06, largo, "#adb5bd", mx + nx, 0.06, mz + nz, 0, yawVia, 0));
+  scene.add(crearCajaBorde(0.06, 0.06, largo, "#adb5bd", mx - nx, 0.06, mz - nz, 0, yawVia, 0));
+}
+
+// Trenecito chiquito (locomotora + vagón)
+const trenGrupo = new THREE.Group();
+// Locomotora
+trenGrupo.add(crearCajaBorde(0.52, 0.42, 0.78, "#ff006e", 0, 0.31, 0.35));
+trenGrupo.add(crearCajaBorde(0.46, 0.34, 0.36, "#ffbe0b", 0, 0.62, 0.18));
+trenGrupo.add(crearCajaBorde(0.14, 0.24, 0.14, "#222222", 0, 0.64, 0.62));
+// Vagón de carga pastel
+trenGrupo.add(crearCajaBorde(0.5, 0.36, 0.64, "#00bbf9", 0, 0.28, -0.45));
+trenGrupo.add(crearCajaBorde(0.36, 0.2, 0.44, "#39ff14", 0, 0.54, -0.45));
+scene.add(trenGrupo);
+
+let progresoTren = 0;
+const bloqueColisionTren = { minX: 0, maxX: 0, minZ: 0, maxZ: 0 };
+
+function actualizarPosicionTren(u) {
+  const p = puntoEnVia(u);
+  const pSig = puntoEnVia((u + 0.01) % 1);
+  trenGrupo.position.set(p.x, 0.08, p.z);
+  trenGrupo.rotation.y = Math.atan2(pSig.x - p.x, pSig.z - p.z);
+
+  bloqueColisionTren.minX = p.x - 0.55;
+  bloqueColisionTren.maxX = p.x + 0.55;
+  bloqueColisionTren.minZ = p.z - 0.55;
+  bloqueColisionTren.maxZ = p.z + 0.55;
+}
+actualizarPosicionTren(0);
+
+// ==========================================
+// 6. SONIDO DE "CHUU CHUU" SUAVE POR PROXIMIDAD Y PUERTAS
+// ==========================================
+let audioCtx = null;
+let chuuGain = null;
+let chuuOsc = null;
+let chuuLfo = null;
+
+function iniciarAudioTren() {
+  if (audioCtx) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+
+  audioCtx = new Ctx();
+  chuuOsc = audioCtx.createOscillator();
+  const filtro = audioCtx.createBiquadFilter();
+  chuuGain = audioCtx.createGain();
+
+  // Pulso rítmico suave tipo vapor sin saturar la música
+  chuuLfo = audioCtx.createOscillator();
+  const lfoGain = audioCtx.createGain();
+
+  chuuOsc.type = "triangle";
+  chuuOsc.frequency.value = 145;
+
+  filtro.type = "bandpass";
+  filtro.frequency.value = 520;
+  filtro.Q.value = 2.2;
+
+  chuuLfo.type = "sine";
+  chuuLfo.frequency.value = 3.2; // ~3 "chuu" por segundo
+  lfoGain.gain.value = 0.014;
+
+  chuuGain.gain.value = 0.0;
+
+  chuuLfo.connect(lfoGain);
+  lfoGain.connect(chuuGain.gain);
+
+  chuuOsc.connect(filtro);
+  filtro.connect(chuuGain);
+  chuuGain.connect(audioCtx.destination);
+
+  chuuOsc.start();
+  chuuLfo.start();
+}
+
+function actualizarSonidoTren(camPos) {
+  if (!chuuGain || !audioCtx) return;
+
+  // Distancia 3D al trenecito
+  const dx = camPos.x - trenGrupo.position.x;
+  const dz = camPos.z - trenGrupo.position.z;
+  const dist = Math.hypot(dx, dz);
+
+  // Atenuación suave por cercanía (máximo muy discreto para no tapar la música)
+  const alcanceMax = 15.0;
+  let nivel = Math.max(0, 1 - dist / alcanceMax);
+  nivel = nivel * nivel * 0.032; // Volumen máximo suave
+
+  // Solo si el jugador está en la Sala 1 (z > -9.8) y la puerta de z = -9.8 está cerrada,
+  // la puerta atenúa casi por completo el sonido del tren.
+  // Si está en el mismo cuarto del tren o en el último cuarto (z < -25.0), la puerta de z = -9.8 no bloquea.
+  const puertaPrincipalCerrada = !puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
+  if (camPos.z > -9.8 && puertaPrincipalCerrada) {
+    nivel *= 0.04;
+  }
+
+  chuuGain.gain.setTargetAtTime(nivel, audioCtx.currentTime, 0.08);
+}
+
+// ==========================================
+// 7. PUERTAS DOBLES SIN PERILLAS, CUADROS Y CAMINOS
 // ==========================================
 const objetosInteractivos = [];
 const puertas = [];
@@ -525,11 +761,9 @@ function crearHojaPuerta(ancho, alto, xBisagra, y, z, lado, colorHoja) {
   return estadoPuerta;
 }
 
-// Puertas dobles en Umbral 1 (z = -9.8)
 crearHojaPuerta(2.42, 3.8, -2.45, 0, -9.8, -1, "#ff5400");
 crearHojaPuerta(2.42, 3.8,  2.45, 0, -9.8,  1, "#ff5400");
 
-// Puertas dobles en Umbral 2 (z = -25.0)
 crearHojaPuerta(2.18, 4.0, -2.20, 0, -25.0, -1, "#ff006e");
 crearHojaPuerta(2.18, 4.0,  2.20, 0, -25.0,  1, "#00bbf9");
 
@@ -592,20 +826,94 @@ PUNTOS_CAMINO.forEach((punto) => {
 });
 
 // ==========================================
-// 6. CONTROLES, PUERTAS (CLIC / E) Y COLISIÓN BIDIRECCIONAL
+// 8. CONTROLES (MOUSE LIBRE SIN CLIC + MIRA CENTRAL)
 // ==========================================
 let yaw = 0;
 let pitch = 0;
-let arrastrando = false;
-let prevX = 0;
-let prevY = 0;
-let movioMouse = false;
 let destinoCamara = null;
 
-const modalObra = document.getElementById("modal-obra");
-const modalTitulo = document.getElementById("modal-titulo");
-const modalMedia = document.getElementById("modal-media");
-const modalTexto = document.getElementById("modal-texto");
+function enJuegoActivo() {
+  return (
+    pantallaEntrada.classList.contains("oculto") &&
+    modalObra.classList.contains("oculto")
+  );
+}
+
+function solicitarBloqueoCursor() {
+  if (!enJuegoActivo()) return;
+  if (document.pointerLockElement !== renderer.domElement && renderer.domElement.requestPointerLock) {
+    try {
+      renderer.domElement.requestPointerLock();
+    } catch (_) {}
+  }
+}
+
+function liberarCursor() {
+  if (document.pointerLockElement && document.exitPointerLock) {
+    try {
+      document.exitPointerLock();
+    } catch (_) {}
+  }
+}
+
+spanBesitos.textContent = totalBesitos;
+
+document.querySelectorAll(".btn-si").forEach(btn => {
+  btn.addEventListener("click", () => {
+    totalBesitos += 1;
+    localStorage.setItem(CLAVE_BESITOS, totalBesitos.toString());
+    spanBesitos.textContent = totalBesitos;
+
+    pantallaEntrada.classList.add("oculto");
+    hud.classList.remove("oculto");
+
+    iniciarAudioTren();
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+
+    musica.play().then(() => {
+      musicaActiva = true;
+      btnMusica.textContent = "🔊 Música";
+    }).catch(() => {
+      btnMusica.textContent = "🔇 Sin audio";
+    });
+
+    solicitarBloqueoCursor();
+  });
+});
+
+btnMusica.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (musicaActiva) {
+    musica.pause();
+    musicaActiva = false;
+    btnMusica.textContent = "🔇 Música";
+  } else {
+    musica.play().catch(() => {});
+    musicaActiva = true;
+    btnMusica.textContent = "🔊 Música";
+  }
+});
+
+// Movimiento de cámara al mover el mouse sin necesidad de mantener clic
+window.addEventListener("mousemove", (e) => {
+  if (!enJuegoActivo()) return;
+
+  if (document.pointerLockElement === renderer.domElement) {
+    yaw -= e.movementX * 0.0028;
+    pitch = Math.max(-0.6, Math.min(0.6, pitch - e.movementY * 0.0028));
+  } else {
+    // Respaldo si el navegador no mantiene pointerLock activo: mira proporcional a la posición del mouse
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    yaw = -nx * 1.4;
+    pitch = Math.max(-0.6, Math.min(0.6, -ny * 0.55));
+  }
+});
+
+const raycaster = new THREE.Raycaster();
+const centroPantalla = new THREE.Vector2(0, 0);
 
 function alternarPuertasCercanas() {
   if (puertas.length === 0) return;
@@ -631,39 +939,15 @@ function alternarPuertasCercanas() {
   }
 }
 
-window.addEventListener("pointerdown", (e) => {
-  if (!pantallaEntrada.classList.contains("oculto")) return;
-  if (!modalObra.classList.contains("oculto")) return;
-  arrastrando = true;
-  movioMouse = false;
-  prevX = e.clientX;
-  prevY = e.clientY;
-});
+// Clic desde la mira central para interactuar con cuadros, círculos o puertas
+renderer.domElement.addEventListener("click", () => {
+  if (!enJuegoActivo()) return;
 
-window.addEventListener("pointermove", (e) => {
-  if (!arrastrando) return;
-  const dx = e.clientX - prevX;
-  const dy = e.clientY - prevY;
-  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) movioMouse = true;
-  yaw -= dx * 0.004;
-  pitch = Math.max(-0.6, Math.min(0.6, pitch - dy * 0.004));
-  prevX = e.clientX;
-  prevY = e.clientY;
-});
+  if (document.pointerLockElement !== renderer.domElement) {
+    solicitarBloqueoCursor();
+  }
 
-const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
-
-window.addEventListener("pointerup", (e) => {
-  arrastrando = false;
-  if (movioMouse) return;
-  if (!pantallaEntrada.classList.contains("oculto")) return;
-  if (!modalObra.classList.contains("oculto")) return;
-
-  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-
+  raycaster.setFromCamera(centroPantalla, camera);
   const hits = raycaster.intersectObjects(objetosInteractivos);
   if (hits.length > 0) {
     const data = hits[0].object.userData;
@@ -687,7 +971,7 @@ const teclas = {};
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
   teclas[k] = true;
-  if (k === "e" && pantallaEntrada.classList.contains("oculto") && modalObra.classList.contains("oculto")) {
+  if (k === "e" && enJuegoActivo()) {
     alternarPuertasCercanas();
   }
 });
@@ -696,6 +980,7 @@ window.addEventListener("keyup", (e) => {
 });
 
 function abrirModal(obra) {
+  liberarCursor();
   modalTitulo.textContent = obra.titulo;
   modalTexto.textContent = obra.texto;
   modalMedia.innerHTML = "";
@@ -718,6 +1003,7 @@ function abrirModal(obra) {
 document.getElementById("cerrar-modal").addEventListener("click", () => {
   modalObra.classList.add("oculto");
   modalMedia.innerHTML = "";
+  solicitarBloqueoCursor();
 });
 
 window.addEventListener("resize", () => {
@@ -727,13 +1013,13 @@ window.addEventListener("resize", () => {
 });
 
 // ==========================================
-// 7. BUCLE DE ANIMACIÓN Y COLISIONES SÓLIDAS
+// 9. BUCLE DE ANIMACIÓN, TREN Y COLISIONES SÓLIDAS
 // ==========================================
 const clock = new THREE.Clock();
 const RADIO_JUGADOR = 0.55;
 
 function resolverColisiones(pos) {
-  const bloquesActivos = [...obstaculosSolidos];
+  const bloquesActivos = [...obstaculosSolidos, bloqueColisionTren];
 
   const umbral1Abierto = puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
   if (!umbral1Abierto) {
@@ -777,7 +1063,12 @@ function resolverColisiones(pos) {
 
 function animar() {
   requestAnimationFrame(animar);
-  const t = clock.getElapsedTime();
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  // Movimiento continuo del trenecito sobre sus rieles cerrados
+  progresoTren = (progresoTren + dt * 0.085) % 1;
+  actualizarPosicionTren(progresoTren);
 
   camera.rotation.order = "YXZ";
   camera.rotation.y = yaw;
@@ -801,6 +1092,7 @@ function animar() {
   }
 
   resolverColisiones(camera.position);
+  actualizarSonidoTren(camera.position);
 
   puertas.forEach((p) => {
     const objetivo = p.abierta ? p.anguloAbierto : p.anguloCerrado;
@@ -808,6 +1100,7 @@ function animar() {
   });
 
   pelucheTiburon.rotation.z = Math.sin(t * 2.2) * 0.04;
+  pelucheMarcianito.rotation.z = Math.cos(t * 2.0) * 0.035;
 
   estrellas.forEach((e, i) => {
     e.rotation.y = t + i;
