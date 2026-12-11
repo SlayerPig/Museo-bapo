@@ -15,10 +15,10 @@
 </head>
 <body>
   <div id="pantalla-entrada">
-    <div class="tarjeta-entrada">
-      <h1>Bienvenido al Museo</h1>
-      <p>¿Pagas el besito de entrada?</p>
-      <div class="botones-entrada">
+    <div class="caja-peaje">
+      <h1>Bienvenido al Museo <span>3D</span></h1>
+      <p class="pregunta">¿Pagas el besito de entrada?</p>
+      <div class="botones-si">
         <button class="btn-si">Sí</button>
         <button class="btn-si">Obvio sí</button>
       </div>
@@ -26,15 +26,15 @@
   </div>
 
   <div id="hud" class="oculto">
-    <div id="nombre-sala">🌱 La Pradera Principal</div>
     <div id="contador-besitos">💋 <span id="num-besitos">0</span></div>
+    <div id="nombre-sala">🌱 La Pradera Principal</div>
     <button id="btn-musica">🔇 Música</button>
     <div id="mira-central">+</div>
     <div id="ayuda-controles">WASD / Flechas: mover · Mouse: mirar · Clic: interactuar · E / Enter: puertas o libro</div>
   </div>
 
   <div id="modal-obra" class="oculto">
-    <div class="modal-contenido">
+    <div class="contenido-modal">
       <button id="cerrar-modal">✖</button>
       <h2 id="modal-titulo"></h2>
       <div id="modal-media"></div>
