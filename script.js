@@ -49,7 +49,7 @@ const OBRAS = [
     tipo: "video",
     archivo: "assets/videos/video1.mp4",
     colorRespaldo: "#8338ec",
-    pos: [-6.45, 2.3, -18],
+    pos: [-6.65, 2.3, -18],
     rotY: Math.PI / 2
   },
   {
@@ -396,33 +396,25 @@ function crearPelucheMarcianitoKawaii(x, z, rotY) {
   const verdeOscuro = "#48bfe3";
   const rubor = "#ff70a6";
 
-  // Cuerpo sentado
   grupo.add(crearCajaBorde(0.62, 0.52, 0.56, verdeKawaii, 0, 0.34, 0));
-  // Piernitas estiradas sentado
   grupo.add(crearCajaBorde(0.22, 0.16, 0.42, verdeKawaii, -0.2, 0.12, 0.34));
   grupo.add(crearCajaBorde(0.22, 0.16, 0.42, verdeKawaii, 0.2, 0.12, 0.34));
-  // Brazos
   grupo.add(crearCajaBorde(0.16, 0.32, 0.16, verdeKawaii, -0.38, 0.38, 0.06, 0.3, 0, 0.25));
   grupo.add(crearCajaBorde(0.16, 0.32, 0.16, verdeKawaii, 0.38, 0.38, 0.06, 0.3, 0, -0.25));
 
-  // Cabeza ancha kawaii
   grupo.add(crearCajaBorde(0.82, 0.62, 0.68, verdeKawaii, 0, 0.88, 0.02));
-  // Orejitas gatunas sutiles arriba
   grupo.add(crearCajaBorde(0.18, 0.16, 0.16, verdeOscuro, -0.28, 1.24, 0.02, 0, 0, 0.22));
   grupo.add(crearCajaBorde(0.18, 0.16, 0.16, verdeOscuro, 0.28, 1.24, 0.02, 0, 0, -0.22));
 
-  // Antenas con bolitas
   grupo.add(crearCajaBorde(0.06, 0.32, 0.06, verdeOscuro, -0.18, 1.34, 0.02, 0, 0, 0.25));
   grupo.add(crearCajaBorde(0.14, 0.14, 0.14, "#ffee00", -0.23, 1.5, 0.02));
   grupo.add(crearCajaBorde(0.06, 0.32, 0.06, verdeOscuro, 0.18, 1.34, 0.02, 0, 0, -0.25));
   grupo.add(crearCajaBorde(0.14, 0.14, 0.14, "#ffee00", 0.23, 1.5, 0.02));
 
-  // Ojos grandes y mejillas sonrojadas
   grupo.add(crearCajaBorde(0.14, 0.16, 0.06, "#111111", -0.22, 0.9, 0.36));
   grupo.add(crearCajaBorde(0.14, 0.16, 0.06, "#111111", 0.22, 0.9, 0.36));
   grupo.add(crearCajaBorde(0.16, 0.09, 0.06, rubor, -0.31, 0.78, 0.36));
   grupo.add(crearCajaBorde(0.16, 0.09, 0.06, rubor, 0.31, 0.78, 0.36));
-  // Boca gatuna (:3)
   grupo.add(crearCajaBorde(0.14, 0.06, 0.06, "#111111", 0, 0.77, 0.36));
 
   grupo.position.set(x, 0, z);
@@ -469,19 +461,16 @@ function crearPelucheVariado(tipo, x, z, rotY) {
     g.add(crearCajaBorde(0.14, 0.14, 0.12, "#2b2d42", 0.22, 1.06, 0.04));
     g.add(crearCajaBorde(0.16, 0.16, 0.45, "#2b2d42", 0, 0.28, -0.42, 0.4));
   } else if (tipo === "carinosito") {
-    // Osito cariñosito rosita con pancita de arcoíris
     g.add(crearCajaBorde(0.64, 0.6, 0.54, "#ff70a6", 0, 0.36, 0));
     g.add(crearCajaBorde(0.6, 0.52, 0.52, "#ff70a6", 0, 0.86, 0.02));
     g.add(crearCajaBorde(0.16, 0.16, 0.14, "#ff70a6", -0.24, 1.15, 0.02));
     g.add(crearCajaBorde(0.16, 0.16, 0.14, "#ff70a6", 0.24, 1.15, 0.02));
-    // Pancita con franjas arcoíris
     g.add(crearCajaBorde(0.34, 0.1, 0.08, "#ff0000", 0, 0.46, 0.28));
     g.add(crearCajaBorde(0.34, 0.09, 0.08, "#ffee00", 0, 0.36, 0.28));
     g.add(crearCajaBorde(0.34, 0.09, 0.08, "#00bbf9", 0, 0.27, 0.28));
     g.add(crearCajaBorde(0.1, 0.1, 0.06, "#111", -0.15, 0.88, 0.29));
     g.add(crearCajaBorde(0.1, 0.1, 0.06, "#111", 0.15, 0.88, 0.29));
   } else if (tipo === "jengibre") {
-    // Peluche de galleta de jengibre con carita
     const galleta = "#c68642";
     g.add(crearCajaBorde(0.54, 0.64, 0.24, galleta, 0, 0.42, 0));
     g.add(crearCajaBorde(0.56, 0.52, 0.24, galleta, 0, 0.94, 0));
@@ -493,20 +482,16 @@ function crearPelucheVariado(tipo, x, z, rotY) {
     g.add(crearCajaBorde(0.16, 0.07, 0.06, "#ff006e", 0, 0.82, 0.14));
     g.add(crearCajaBorde(0.08, 0.08, 0.08, "#39ff14", 0, 0.52, 0.14));
   } else if (tipo === "murcielaga") {
-    // Murciélaga de peluche moradita
     const morado = "#9d4edd";
     g.add(crearCajaBorde(0.56, 0.56, 0.48, morado, 0, 0.34, 0));
     g.add(crearCajaBorde(0.56, 0.48, 0.48, morado, 0, 0.8, 0.02));
-    // Alas moradas desplegadas
     g.add(crearCajaBorde(0.56, 0.34, 0.1, "#7b2cbf", -0.52, 0.46, -0.04, 0, 0, 0.2));
     g.add(crearCajaBorde(0.56, 0.34, 0.1, "#7b2cbf", 0.52, 0.46, -0.04, 0, 0, -0.2));
-    // Orejas picudas
     g.add(crearCajaBorde(0.16, 0.26, 0.12, morado, -0.2, 1.14, 0.02, 0, 0, 0.25));
     g.add(crearCajaBorde(0.16, 0.26, 0.12, morado, 0.2, 1.14, 0.02, 0, 0, -0.25));
     g.add(crearCajaBorde(0.1, 0.1, 0.06, "#ffee00", -0.14, 0.84, 0.27));
     g.add(crearCajaBorde(0.1, 0.1, 0.06, "#ffee00", 0.14, 0.84, 0.27));
   } else if (tipo === "polar") {
-    // Oso polar de peluche
     const blancoNieve = "#f8f9fa";
     g.add(crearCajaBorde(0.68, 0.62, 0.6, blancoNieve, 0, 0.38, 0));
     g.add(crearCajaBorde(0.6, 0.52, 0.56, blancoNieve, 0, 0.88, 0.05));
@@ -517,17 +502,14 @@ function crearPelucheVariado(tipo, x, z, rotY) {
     g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", -0.16, 0.94, 0.34));
     g.add(crearCajaBorde(0.08, 0.08, 0.06, "#111", 0.16, 0.94, 0.34));
   } else if (tipo === "brontosaurio") {
-    // Brontosaurio gris con cuello y cola largos
     const gris = "#8d99ae";
     g.add(crearCajaBorde(0.68, 0.56, 0.95, gris, 0, 0.45, 0));
     g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, -0.24, 0.21, 0.32));
     g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, 0.24, 0.21, 0.32));
     g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, -0.24, 0.21, -0.32));
     g.add(crearCajaBorde(0.2, 0.42, 0.2, gris, 0.24, 0.21, -0.32));
-    // Cuello largo y cabeza
     g.add(crearCajaBorde(0.28, 0.68, 0.28, gris, 0, 0.86, 0.38, 0.32));
     g.add(crearCajaBorde(0.34, 0.24, 0.42, gris, 0, 1.2, 0.56));
-    // Cola
     g.add(crearCajaBorde(0.24, 0.22, 0.72, gris, 0, 0.46, -0.72, -0.25));
   }
 
@@ -552,18 +534,18 @@ crearMaceta( 6.9, -8.7, "#fb5607", "#00f5d4");
 const pelucheTiburon = crearPelucheTiburon(5.3, 4.3, -Math.PI * 0.75);
 const pelucheMarcianito = crearPelucheMarcianitoKawaii(-5.3, 4.3, Math.PI * 0.75);
 
-// Peluches repartidos por distintas zonas para evitar saturar un solo cuarto
-crearPelucheVariado("conejo",       -5.6, -12.5, 0.5);   // Salón de Recuerdos (esquina)
-crearPelucheVariado("pinguino",      5.6, -12.5, -0.5);  // Salón de Recuerdos (esquina)
-crearPelucheVariado("buey",         -5.6, -23.5, 0.8);   // Salón de Recuerdos (trasera)
-crearPelucheVariado("mapache",       5.6, -23.5, -0.8);  // Salón de Recuerdos (trasera)
+// Peluches orientados hacia el centro/recorrido en vez de las esquinas
+crearPelucheVariado("conejo",       -5.6, -12.5,  2.35);
+crearPelucheVariado("pinguino",      5.6, -12.5, -2.35);
+crearPelucheVariado("buey",         -5.6, -23.5,  0.85);
+crearPelucheVariado("mapache",       5.6, -23.5, -0.85);
 
-crearPelucheVariado("carinosito",  -5.6, -30.5, 0.6);   // Rincón Felis (entrada izq)
-crearPelucheVariado("jengibre",      5.6, -30.5, -0.6);  // Rincón Felis (entrada der)
-crearPelucheVariado("murcielaga",  -5.6, -41.5, 0.9);   // Rincón Felis (fondo izq)
-crearPelucheVariado("polar",         5.6, -41.5, -0.9);  // Rincón Felis (fondo der)
-crearPelucheVariado("brontosaurio",-4.2, -36.0, Math.PI / 2); // Rincón Felis (lateral izq)
-crearPelucheVariado("brontosaurio", 4.2, -36.0, -Math.PI / 2); // Rincón Felis (lateral der)
+crearPelucheVariado("carinosito",  -5.6, -30.5,  2.35);
+crearPelucheVariado("jengibre",      5.6, -30.5, -2.35);
+crearPelucheVariado("murcielaga",  -5.6, -41.5,  0.85);
+crearPelucheVariado("polar",         5.6, -41.5, -0.85);
+crearPelucheVariado("brontosaurio",-4.2, -36.0,  Math.PI / 2);
+crearPelucheVariado("brontosaurio", 4.2, -36.0, -Math.PI / 2);
 
 const estrellas = [];
 for (let i = 0; i < 28; i++) {
@@ -586,14 +568,12 @@ for (let i = 0; i < 28; i++) {
 // ==========================================
 // 5. TRENECITO CON RIELES EN EL SEGUNDO CUARTO
 // ==========================================
-// Circuito ovalado dentro del Salón de Recuerdos (centro en x = 0, z = -18)
 const CENTRO_TREN_X = 0;
 const CENTRO_TREN_Z = -18;
 const RX_TREN = 3.2;
 const RZ_TREN = 3.4;
 
 function puntoEnVia(u) {
-  // u de 0 a 1
   const ang = u * Math.PI * 2;
   return {
     x: CENTRO_TREN_X + Math.cos(ang) * RX_TREN,
@@ -602,7 +582,6 @@ function puntoEnVia(u) {
   };
 }
 
-// Dibujar rieles y durmientes en el piso (y = 0.05)
 const segmentosVia = 72;
 for (let i = 0; i < segmentosVia; i++) {
   const u1 = i / segmentosVia;
@@ -616,24 +595,19 @@ for (let i = 0; i < segmentosVia; i++) {
   const largo = Math.hypot(dx, dz) + 0.04;
   const yawVia = Math.atan2(dx, dz);
 
-  // Durmiente
   const durmiente = crearCajaBorde(0.62, 0.04, 0.14, "#6f4518", mx, 0.03, mz, 0, yawVia, 0);
   scene.add(durmiente);
 
-  // Dos rieles paralelos
   const nx = -Math.sin(yawVia) * 0.18;
   const nz = Math.cos(yawVia) * 0.18;
   scene.add(crearCajaBorde(0.06, 0.06, largo, "#adb5bd", mx + nx, 0.06, mz + nz, 0, yawVia, 0));
   scene.add(crearCajaBorde(0.06, 0.06, largo, "#adb5bd", mx - nx, 0.06, mz - nz, 0, yawVia, 0));
 }
 
-// Trenecito chiquito (locomotora + vagón)
 const trenGrupo = new THREE.Group();
-// Locomotora
 trenGrupo.add(crearCajaBorde(0.52, 0.42, 0.78, "#ff006e", 0, 0.31, 0.35));
 trenGrupo.add(crearCajaBorde(0.46, 0.34, 0.36, "#ffbe0b", 0, 0.62, 0.18));
 trenGrupo.add(crearCajaBorde(0.14, 0.24, 0.14, "#222222", 0, 0.64, 0.62));
-// Vagón de carga pastel
 trenGrupo.add(crearCajaBorde(0.5, 0.36, 0.64, "#00bbf9", 0, 0.28, -0.45));
 trenGrupo.add(crearCajaBorde(0.36, 0.2, 0.44, "#39ff14", 0, 0.54, -0.45));
 scene.add(trenGrupo);
@@ -672,7 +646,6 @@ function iniciarAudioTren() {
   const filtro = audioCtx.createBiquadFilter();
   chuuGain = audioCtx.createGain();
 
-  // Pulso rítmico suave tipo vapor sin saturar la música
   chuuLfo = audioCtx.createOscillator();
   const lfoGain = audioCtx.createGain();
 
@@ -684,7 +657,7 @@ function iniciarAudioTren() {
   filtro.Q.value = 2.2;
 
   chuuLfo.type = "sine";
-  chuuLfo.frequency.value = 3.2; // ~3 "chuu" por segundo
+  chuuLfo.frequency.value = 3.2;
   lfoGain.gain.value = 0.014;
 
   chuuGain.gain.value = 0.0;
@@ -703,19 +676,14 @@ function iniciarAudioTren() {
 function actualizarSonidoTren(camPos) {
   if (!chuuGain || !audioCtx) return;
 
-  // Distancia 3D al trenecito
   const dx = camPos.x - trenGrupo.position.x;
   const dz = camPos.z - trenGrupo.position.z;
   const dist = Math.hypot(dx, dz);
 
-  // Atenuación suave por cercanía (máximo muy discreto para no tapar la música)
   const alcanceMax = 15.0;
   let nivel = Math.max(0, 1 - dist / alcanceMax);
-  nivel = nivel * nivel * 0.032; // Volumen máximo suave
+  nivel = nivel * nivel * 0.032;
 
-  // Solo si el jugador está en la Sala 1 (z > -9.8) y la puerta de z = -9.8 está cerrada,
-  // la puerta atenúa casi por completo el sonido del tren.
-  // Si está en el mismo cuarto del tren o en el último cuarto (z < -25.0), la puerta de z = -9.8 no bloquea.
   const puertaPrincipalCerrada = !puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
   if (camPos.z > -9.8 && puertaPrincipalCerrada) {
     nivel *= 0.04;
@@ -896,7 +864,6 @@ btnMusica.addEventListener("click", (e) => {
   }
 });
 
-// Movimiento de cámara al mover el mouse sin necesidad de mantener clic
 window.addEventListener("mousemove", (e) => {
   if (!enJuegoActivo()) return;
 
@@ -904,7 +871,6 @@ window.addEventListener("mousemove", (e) => {
     yaw -= e.movementX * 0.0028;
     pitch = Math.max(-0.6, Math.min(0.6, pitch - e.movementY * 0.0028));
   } else {
-    // Respaldo si el navegador no mantiene pointerLock activo: mira proporcional a la posición del mouse
     const nx = (e.clientX / window.innerWidth) * 2 - 1;
     const ny = (e.clientY / window.innerHeight) * 2 - 1;
     yaw = -nx * 1.4;
@@ -939,7 +905,6 @@ function alternarPuertasCercanas() {
   }
 }
 
-// Clic desde la mira central para interactuar con cuadros, círculos o puertas
 renderer.domElement.addEventListener("click", () => {
   if (!enJuegoActivo()) return;
 
@@ -1066,7 +1031,6 @@ function animar() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
 
-  // Movimiento continuo del trenecito sobre sus rieles cerrados
   progresoTren = (progresoTren + dt * 0.085) % 1;
   actualizarPosicionTren(progresoTren);
 
