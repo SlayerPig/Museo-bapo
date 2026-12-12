@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 
+const RUTA_MUSICA_FONDO = "assets/audio/cancion.mp3"; // Cambia por el nombre exacto de tu .mp3
+const VOLUMEN_MUSICA = 0.35; // 35%: suave de fondo, pero con la letra bien clara
+
 const OBRAS = [
   {
     titulo: "chongo kaguai",
@@ -121,7 +124,13 @@ const modalMedia = document.getElementById("modal-media");
 const modalTexto = document.getElementById("modal-texto");
 
 let musicaActiva = false;
+let musicaPausadaPorVideo = false;
 spanBesitos.textContent = totalBesitos;
+
+if (musica) {
+  musica.src = RUTA_MUSICA_FONDO;
+  musica.volume = VOLUMEN_MUSICA;
+}
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#1ea8ff");
@@ -931,6 +940,7 @@ document.querySelectorAll(".btn-si").forEach(btn => {
 
     musica.play().then(() => {
       musicaActiva = true;
+      musicaPausadaPorVideo = false;
       btnMusica.textContent = "🔊 Música";
     }).catch(() => {
       btnMusica.textContent = "🔇 Sin audio";
@@ -945,11 +955,14 @@ btnMusica.addEventListener("click", (e) => {
   if (musicaActiva) {
     musica.pause();
     musicaActiva = false;
+    musicaPausadaPorVideo = false;
     btnMusica.textContent = "🔇 Música";
   } else {
-    musica.play().catch(() => {});
-    musicaActiva = true;
-    btnMusica.textContent = "🔊 Música";
+    musica.play().then(() => {
+      musicaActiva = true;
+      musicaPausadaPorVideo = false;
+      btnMusica.textContent = "🔊 Música";
+    }).catch(() => {});
   }
 });
 
@@ -1082,6 +1095,11 @@ function abrirModal(obra) {
     vid.controls = true;
     vid.autoplay = true;
     modalMedia.appendChild(vid);
+
+    if (musica && musicaActiva && !musica.paused) {
+      musica.pause();
+      musicaPausadaPorVideo = true;
+    }
   }
   modalObra.classList.remove("oculto");
 }
@@ -1089,6 +1107,12 @@ function abrirModal(obra) {
 document.getElementById("cerrar-modal").addEventListener("click", () => {
   modalObra.classList.add("oculto");
   modalMedia.innerHTML = "";
+
+  if (musica && musicaActiva && musicaPausadaPorVideo) {
+    musica.play().catch(() => {});
+    musicaPausadaPorVideo = false;
+  }
+
   solicitarBloqueoCursor();
 });
 
