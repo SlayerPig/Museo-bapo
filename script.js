@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 const OBRAS = [
   {
-    titulo: "Nuestro Primer Recuerdo",
+    titulo: "chongo kaguai",
     texto: "en ezta primera foto opserbamos ke hay un chango asi bien kaguai y una estrellita blanca siono kede bien asi como chinito",
     tipo: "imagen",
     archivo: "assets/fotos/primer-recuerdo.png",
@@ -11,7 +11,7 @@ const OBRAS = [
     rotY: Math.PI / 2
   },
   {
-    titulo: "Momento Favorito #2",
+    titulo: "eunice asada",
     texto: "Al opserbar kuidadosamente esta fotografia pueden mirar ke yo soi un grandioso kosinero namnamnam keriko es komer eunice asada",
     tipo: "imagen",
     archivo: "assets/fotos/momento-favorito-2.png",
@@ -20,8 +20,8 @@ const OBRAS = [
     rotY: -Math.PI / 2
   },
   {
-    titulo: "Cuadro Trasero Izquierdo",
-    texto: "aki salimos bien kaguais asi bien ojos kaguais jejee namm ke riko ojo tienes amor namm noiovolacomer",
+    titulo: "ojitos jeje",
+    texto: "aki salimos bien kaguais asi bien ojos kaguais jejee namm ke riko ojo tienes amor namm melovoiacomer",
     tipo: "imagen",
     archivo: "assets/fotos/trasero-izquierdo.png",
     colorRespaldo: "#00f5d4",
@@ -29,8 +29,8 @@ const OBRAS = [
     rotY: 0
   },
   {
-    titulo: "Cuadro Trasero Derecho",
-    texto: "AKI OPSERSEN MUIVIEN ES EL PRIMER IJO KE YO LE DI OPCRDICS ME EMBARASO Y DEKE AISTA NUESTRO IJO SE LLAMA PEPINO KE HERMOSO ES",
+    titulo: "PEPINO",
+    texto: "AKI OPSERBEN MUIVIEN ES EL PRIMER IJO KE YO LE DI OPORDIOS ME EMBARASO Y DEKE AISTA NUESTRO IJO SE LLAMA PEPINO KE HERMOSO ES",
     tipo: "imagen",
     archivo: "assets/fotos/trasero-derecho.png",
     colorRespaldo: "#ff5400",
@@ -47,8 +47,8 @@ const OBRAS = [
     rotY: Math.PI / 2
   },
   {
-    titulo: "Otro Recuerdo en Movimiento",
-    texto: "En ezta foto se puede aprestar una fotografía tomada por su amija qaterin y axi salemos mui sapos asi bien ermosos bien lincos",
+    titulo: "Fotito jjjijiji",
+    texto: "En ezta foto se puede apresiar una fotografía tomada por su amija qaterin y axi salemos mui buapos asi bien ermosos bien lindos",
     tipo: "imagen",
     archivo: "assets/fotos/salon-recuerdos.jpg",
     colorRespaldo: "#fb5607",
@@ -56,8 +56,8 @@ const OBRAS = [
     rotY: -Math.PI / 2
   },
   {
-    titulo: "Rincón Izquierdo",
-    texto: "Ahora si se fijan en esta foto ez una eskritura de nuestro matrimonic y la testigo fue la Marley tanvien konosida komo Mar o Murgro y asi fue komo nos isimos esposoz mi espoza i yo",
+    titulo: "AKTA DE MATRIMONIOOOOO",
+    texto: "Ahora si se fijan en esta foto ez una eskritura de nuestro matrimonio y la testigo fue la Marley tanvien konosida komo Mar o Murgro y asi fue komo nos isimos esposoz mi espoza i yo",
     tipo: "imagen",
     archivo: "assets/fotos/rincon-izquierdo.jpg",
     colorRespaldo: "#00bbf9",
@@ -65,8 +65,8 @@ const OBRAS = [
     rotY: Math.PI / 2
   },
   {
-    titulo: "Rincón Derecho",
-    texto: "Ola shikos aki podemos opserbar detalladamente la tarjetita del dif de mi novia de bebita ke buapa estaba asi bien linda bien kaguai bueno sigue estandolo pero altanvien se veia mega ermosaaaa",
+    titulo: "NOOO DEJENLAAA NO SE LA YEVEN AL DIF DEBUELBANMELA",
+    texto: "Ola shikos aki podemos opserbar detalladamente la tarjetita del dif de mi novia de bebita ke buapa estaba asi bien linda bien kaguai bueno sigue estandolo pero aitanvien se veia mega ermosaaaa",
     tipo: "imagen",
     archivo: "assets/fotos/rincon-derecho.jpg",
     colorRespaldo: "#ffbe0b",
