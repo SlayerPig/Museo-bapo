@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const OBRAS = [
   {
     titulo: "Nuestro Primer Recuerdo",
-    texto: "Aquí puedes escribir la historia de esta foto, un chiste interno o lo que más te gusta de ella.",
+    texto: "en ezta primera foto opserbamos ke hay un chango asi bien kaguai y una estrellita blanca siono kede bien asi como chinito",
     tipo: "imagen",
     archivo: "assets/fotos/primer-recuerdo.png",
     colorRespaldo: "#ff006e",
@@ -12,7 +12,7 @@ const OBRAS = [
   },
   {
     titulo: "Momento Favorito #2",
-    texto: "Otro texto bonito o gracioso para que lo lea cuando se acerque a este cuadro.",
+    texto: "Al opserbar kuidadosamente esta fotografia pueden mirar ke yo soi un grandioso kosinero namnamnam keriko es komer eunice asada",
     tipo: "imagen",
     archivo: "assets/fotos/momento-favorito-2.png",
     colorRespaldo: "#ffbe0b",
@@ -21,7 +21,7 @@ const OBRAS = [
   },
   {
     titulo: "Cuadro Trasero Izquierdo",
-    texto: "Una dedicatoria especial junto a la salida de la pradera.",
+    texto: "aki salimos bien kaguais asi bien ojos kaguais jejee namm ke riko ojo tienes amor namm noiovolacomer",
     tipo: "imagen",
     archivo: "assets/fotos/trasero-izquierdo.png",
     colorRespaldo: "#00f5d4",
@@ -30,7 +30,7 @@ const OBRAS = [
   },
   {
     titulo: "Cuadro Trasero Derecho",
-    texto: "Otro recuerdo justo al lado de las puertas hacia el siguiente tramo.",
+    texto: "AKI OPSERSEN MUIVIEN ES EL PRIMER IJO KE YO LE DI OPCRDICS ME EMBARASO Y DEKE AISTA NUESTRO IJO SE LLAMA PEPINO KE HERMOSO ES",
     tipo: "imagen",
     archivo: "assets/fotos/trasero-derecho.png",
     colorRespaldo: "#ff5400",
@@ -48,7 +48,7 @@ const OBRAS = [
   },
   {
     titulo: "Otro Recuerdo en Movimiento",
-    texto: "Puedes agregar todos los videos cortos (.mp4) o fotos que quieras.",
+    texto: "En ezta foto se puede aprestar una fotografía tomada por su amija qaterin y axi salemos mui sapos asi bien ermosos bien lincos",
     tipo: "imagen",
     archivo: "assets/fotos/salon-recuerdos.jpg",
     colorRespaldo: "#fb5607",
@@ -57,7 +57,7 @@ const OBRAS = [
   },
   {
     titulo: "Rincón Izquierdo",
-    texto: "Una nota o foto especial en la pared rosa del Rincón Felis.",
+    texto: "Ahora si se fijan en esta foto ez una eskritura de nuestro matrimonic y la testigo fue la Marley tanvien konosida komo Mar o Murgro y asi fue komo nos isimos esposoz mi espoza i yo",
     tipo: "imagen",
     archivo: "assets/fotos/rincon-izquierdo.jpg",
     colorRespaldo: "#00bbf9",
@@ -66,7 +66,7 @@ const OBRAS = [
   },
   {
     titulo: "Rincón Derecho",
-    texto: "Otro detalle bonito en la pared turquesa antes de llegar al final.",
+    texto: "Ola shikos aki podemos opserbar detalladamente la tarjetita del dif de mi novia de bebita ke buapa estaba asi bien linda bien kaguai bueno sigue estandolo pero altanvien se veia mega ermosaaaa",
     tipo: "imagen",
     archivo: "assets/fotos/rincon-derecho.jpg",
     colorRespaldo: "#ffbe0b",
