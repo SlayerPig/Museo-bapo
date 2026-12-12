@@ -5,7 +5,7 @@ const OBRAS = [
     titulo: "Nuestro Primer Recuerdo",
     texto: "Aquí puedes escribir la historia de esta foto, un chiste interno o lo que más te gusta de ella.",
     tipo: "imagen",
-    archivo: "assets/fotos/Screenshot_20261211_144605.png",
+    archivo: "assets/fotos/primer-recuerdo.png",
     colorRespaldo: "#ff006e",
     pos: [-7.65, 2.2, -2],
     rotY: Math.PI / 2
@@ -14,7 +14,7 @@ const OBRAS = [
     titulo: "Momento Favorito #2",
     texto: "Otro texto bonito o gracioso para que lo lea cuando se acerque a este cuadro.",
     tipo: "imagen",
-    archivo: "assets/fotos/Screenshot_20261211_144634.png",
+    archivo: "assets/fotos/momento-favorito-2.png",
     colorRespaldo: "#ffbe0b",
     pos: [7.65, 2.2, -2],
     rotY: -Math.PI / 2
@@ -23,7 +23,7 @@ const OBRAS = [
     titulo: "Cuadro Trasero Izquierdo",
     texto: "Una dedicatoria especial junto a la salida de la pradera.",
     tipo: "imagen",
-    archivo: "assets/fotos/Screenshot_20261211_145106.png",
+    archivo: "assets/fotos/trasero-izquierdo.png",
     colorRespaldo: "#00f5d4",
     pos: [-5.25, 2.2, -9.45],
     rotY: 0
@@ -32,7 +32,7 @@ const OBRAS = [
     titulo: "Cuadro Trasero Derecho",
     texto: "Otro recuerdo justo al lado de las puertas hacia el siguiente tramo.",
     tipo: "imagen",
-    archivo: "assets/fotos/Screenshot_20261211_144655.png",
+    archivo: "assets/fotos/trasero-derecho.png",
     colorRespaldo: "#ff5400",
     pos: [5.25, 2.2, -9.45],
     rotY: 0
@@ -50,7 +50,7 @@ const OBRAS = [
     titulo: "Otro Recuerdo en Movimiento",
     texto: "Puedes agregar todos los videos cortos (.mp4) o fotos que quieras.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto4.jpg",
+    archivo: "assets/fotos/salon-recuerdos.jpg",
     colorRespaldo: "#fb5607",
     pos: [6.45, 2.3, -18],
     rotY: -Math.PI / 2
@@ -59,7 +59,7 @@ const OBRAS = [
     titulo: "Rincón Izquierdo",
     texto: "Una nota o foto especial en la pared rosa del Rincón Felis.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto7.jpg",
+    archivo: "assets/fotos/rincon-izquierdo.jpg",
     colorRespaldo: "#00bbf9",
     pos: [-6.65, 2.3, -36],
     rotY: Math.PI / 2
@@ -68,7 +68,7 @@ const OBRAS = [
     titulo: "Rincón Derecho",
     texto: "Otro detalle bonito en la pared turquesa antes de llegar al final.",
     tipo: "imagen",
-    archivo: "assets/fotos/foto8.jpg",
+    archivo: "assets/fotos/rincon-derecho.jpg",
     colorRespaldo: "#ffbe0b",
     pos: [6.65, 2.3, -36],
     rotY: -Math.PI / 2
@@ -76,8 +76,8 @@ const OBRAS = [
   {
     titulo: "El Rincón Felis jeje",
     texto: "Llegaste al final del recorrido. Gracias por pagar el besito de entrada ❤️",
-    tipo: "imagen",
-    archivo: "assets/fotos/foto5.jpg",
+    tipo: "video",
+    archivo: "assets/videos/video2.mp4",
     colorRespaldo: "#ff70a6",
     pos: [0, 2.3, -42.65],
     rotY: 0
@@ -740,65 +740,30 @@ function actualizarPosicionTren(u) {
 }
 actualizarPosicionTren(0);
 
-let audioCtx = null;
-let chuuGain = null;
-let chuuOsc = null;
-let chuuLfo = null;
+const audioTren = new Audio("assets/audio/tren.mp3");
+audioTren.loop = true;
+audioTren.preload = "auto";
+audioTren.volume = 0;
 
 function iniciarAudioTren() {
-  if (audioCtx) return;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-
-  audioCtx = new Ctx();
-  chuuOsc = audioCtx.createOscillator();
-  const filtro = audioCtx.createBiquadFilter();
-  chuuGain = audioCtx.createGain();
-
-  chuuLfo = audioCtx.createOscillator();
-  const lfoGain = audioCtx.createGain();
-
-  chuuOsc.type = "triangle";
-  chuuOsc.frequency.value = 145;
-
-  filtro.type = "bandpass";
-  filtro.frequency.value = 520;
-  filtro.Q.value = 2.2;
-
-  chuuLfo.type = "sine";
-  chuuLfo.frequency.value = 3.2;
-  lfoGain.gain.value = 0.014;
-
-  chuuGain.gain.value = 0.0;
-
-  chuuLfo.connect(lfoGain);
-  lfoGain.connect(chuuGain.gain);
-
-  chuuOsc.connect(filtro);
-  filtro.connect(chuuGain);
-  chuuGain.connect(audioCtx.destination);
-
-  chuuOsc.start();
-  chuuLfo.start();
+  audioTren.play().catch(() => {});
 }
 
 function actualizarSonidoTren(camPos) {
-  if (!chuuGain || !audioCtx) return;
-
   const dx = camPos.x - trenGrupo.position.x;
   const dz = camPos.z - trenGrupo.position.z;
   const dist = Math.hypot(dx, dz);
 
   const alcanceMax = 15.0;
   let nivel = Math.max(0, 1 - dist / alcanceMax);
-  nivel = nivel * nivel * 0.032;
+  nivel = nivel * nivel * 0.45;
 
   const puertaPrincipalCerrada = !puertas.some(p => Math.abs(p.z - (-9.8)) < 0.5 && p.abierta);
   if (camPos.z > -9.8 && puertaPrincipalCerrada) {
-    nivel *= 0.04;
+    nivel *= 0.08;
   }
 
-  chuuGain.gain.setTargetAtTime(nivel, audioCtx.currentTime, 0.08);
+  audioTren.volume = Math.min(1, Math.max(0, nivel));
 }
 
 const puertas = [];
@@ -955,9 +920,6 @@ document.querySelectorAll(".btn-si").forEach(btn => {
     hud.classList.remove("oculto");
 
     iniciarAudioTren();
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
-    }
 
     musica.play().then(() => {
       musicaActiva = true;
