@@ -91,12 +91,12 @@ const NOTA_LIBRO_FINAL = {
 };
 
 const PUNTOS_CAMINO = [
-  { pos: [0, 0.06, 3.6], sala: "🌱 La Pradera Principal" },
-  { pos: [0, 0.06, -4.5], sala: "🌱 La Pradera Principal" },
-  { pos: [0, 0.06, -10.5], sala: "🚪 Pasillo Colorido" },
-  { pos: [0, 0.06, -18], sala: "🎬 Salón de Recuerdos" },
-  { pos: [0, 0.06, -26.8], sala: "🌈 Camino al Rincón" },
-  { pos: [0, 0.06, -36], sala: "💖 El Rincón Felis jeje" }
+  { pos: [0, 0.06, 3.6], sala: " Mmm si el inicio" },
+  { pos: [0, 0.06, -4.5], sala: " Mm si el inicio" },
+  { pos: [0, 0.06, -10.5], sala: " Pasillo bapo" },
+  { pos: [0, 0.06, -18], sala: " kuarto de rekuerdos" },
+  { pos: [0, 0.06, -26.8], sala: " camino al rinkon" },
+  { pos: [0, 0.06, -36], sala: " el rincon felis jeje yeii" }
 ];
 
 const CLAVE_BESITOS = "museo_besitos_acumulados";
