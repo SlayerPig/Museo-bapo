@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-const RUTA_MUSICA_FONDO = "assets/audio/cancion.mp3"; // Cambia por el nombre exacto de tu .mp3
-const VOLUMEN_MUSICA = 0.35; // 35%: suave de fondo, pero con la letra bien clara
+const RUTA_MUSICA_FONDO = "assets/audio/cancion.mp3";
+const VOLUMEN_MUSICA = 0.30;
 
 const OBRAS = [
   {
