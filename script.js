@@ -39,7 +39,7 @@ const OBRAS = [
   },
   {
     titulo: "Video Especial #1",
-    texto: "Este cuadro reproduce un video directo en la pared y también puedes verlo en grande aquí.",
+    texto: "EN PAPULANDIA AI UN PAPUUUU EN PAPAULANDIA AI UN PAPU",
     tipo: "video",
     archivo: "assets/videos/video1.mp4",
     colorRespaldo: "#8338ec",
@@ -74,10 +74,10 @@ const OBRAS = [
     rotY: -Math.PI / 2
   },
   {
-    titulo: "El Rincón Felis jeje",
-    texto: "Llegaste al final del recorrido. Gracias por pagar el besito de entrada ❤️",
-    tipo: "video",
-    archivo: "assets/videos/video2.mp4",
+    titulo: "El rincon felis jeje",
+    texto: "ola si emmm jeje oye me gustas jejee emmmsi uwu",
+    tipo: "imagen",
+    archivo: "assets/fotos/kuarto-fondo.jpg",
     colorRespaldo: "#ff70a6",
     pos: [0, 2.3, -42.65],
     rotY: 0
