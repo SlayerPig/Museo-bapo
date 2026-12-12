@@ -38,7 +38,7 @@ const OBRAS = [
     rotY: 0
   },
   {
-    titulo: "Video Especial #1",
+    titulo: "NOOO BIDEO ILEJAL GRABADO SIN MI KONZENTIMIENTO",
     texto: "EN PAPULANDIA AI UN PAPUUUU EN PAPAULANDIA AI UN PAPU",
     tipo: "video",
     archivo: "assets/videos/video1.mp4",
