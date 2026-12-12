@@ -196,6 +196,7 @@ body {
   overflow-y: auto;
   padding: 24px;
   text-align: center;
+  font-family: 'Balsamiq Sans', 'Fredoka', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
 }
 
 #cerrar-modal {
@@ -215,6 +216,7 @@ body {
   font-size: 1.6rem;
   margin-bottom: 14px;
   color: #000;
+  font-family: 'Fredoka', 'Balsamiq Sans', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
 }
 
 #modal-media img,
@@ -226,8 +228,10 @@ body {
 }
 
 #modal-texto {
-  font-size: 1.1rem;
-  line-height: 1.5;
+  font-size: 1.15rem;
+  line-height: 1.55;
   color: #111;
   white-space: pre-line;
+  text-transform: none;
+  font-family: 'Balsamiq Sans', 'Fredoka', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
 }
