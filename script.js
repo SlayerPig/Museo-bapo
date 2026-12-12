@@ -86,7 +86,15 @@ const OBRAS = [
 
 const NOTA_LIBRO_FINAL = {
   titulo: "Para ti",
-  texto: "eeee",
+  texto: `Hice todo esto para ti, mi corazón, quería reunir en un mismo lugar algunas de las tantas cosas que me gustan de ti, las que amo, las que me hacen sonreír y aquellas que quizá ni siquiera imaginas que me parecen tan especiales.
+
+A veces pienso que podría pasarme muchísimo tiempo hablando de ti y aun así sentir que me faltaron cosas por decir. Hay tantos detalles en tu forma de ser, tantas cosas que te hacen ser quien eres, que sería imposible guardarlas todas en un solo lugar.
+
+Espero que al recorrer este pequeño museo hayas podido ver, aunque sea un poquito, lo bonita que eres desde mis ojos. No solamente por lo que haces, sino por quien eres, por tu manera de pensar, de sentir, de expresarte y de ver el mundo.
+
+Me gusta conocerte, descubrir cosas nuevas de ti y seguir encontrando motivos para admirarte. Y si algo tengo claro, es que quiero compartir muchísimos momentos contigo para siempre.
+
+Teamodoro muchísimo, mi niña. Gracias por ser parte de mi vida MWAAAK TEAMIAU`,
   tipo: "texto"
 };
 
