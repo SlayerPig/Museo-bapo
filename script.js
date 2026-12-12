@@ -865,15 +865,15 @@ PUNTOS_CAMINO.forEach((punto) => {
 
 function actualizarSalaPorPosicion(z) {
   if (!labelSala) return;
-  let nuevaSala = "🌱 La Pradera Principal";
+  let nuevaSala = " Mmm si el inicio";
   if (z <= -29.0) {
-    nuevaSala = "💖 El Rincón Felis jeje";
+    nuevaSala = " el rincon felis jeje yeii";
   } else if (z <= -23.4) {
-    nuevaSala = "🌈 Camino al Rincón";
+    nuevaSala = " camino al rinkon";
   } else if (z <= -12.6) {
-    nuevaSala = "🎬 Salón de Recuerdos";
+    nuevaSala = " kuarto de rekuerdos";
   } else if (z <= -8.2) {
-    nuevaSala = "🚪 Pasillo Colorido";
+    nuevaSala = " Pasillo bapo";
   }
   if (labelSala.textContent !== nuevaSala) {
     labelSala.textContent = nuevaSala;
